@@ -52,7 +52,8 @@ export async function getUserFragments(user) {
     }
     const data = await res.json();
     console.log('Successfully got user fragments data', { data });
-    return  data.data?.fragments || []; // return array of fragment IDs
+    return { fragments: data.fragments || [] };
+    //return  data.fragments || []; // return array of fragment IDs
   } catch (err) {
     console.error('Unable to call GET /v1/fragments', { err });
     return [];
