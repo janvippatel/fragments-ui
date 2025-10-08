@@ -8,9 +8,9 @@ const cognitoAuthConfig = {
   redirect_uri: process.env.OAUTH_SIGN_IN_REDIRECT_URL,
   response_type: 'code',
   scope: 'phone openid email',
-  // no revoke of "access token" (https://github.com/authts/oidc-client-ts/issues/262)
+  
   revokeTokenTypes: ['refresh_token'],
-  // no silent renew via "prompt=none" (https://github.com/authts/oidc-client-ts/issues/366)
+ 
   automaticSilentRenew: false,
 };
 
@@ -49,12 +49,12 @@ export async function getUser() {
   // First, check if we're handling a signin redirect callback (e.g., is ?code=... in URL)
   if (window.location.search.includes('code=')) {
     const user = await userManager.signinCallback();
-    // Remove the auth code from the URL without triggering a reload
+  
     window.history.replaceState({}, document.title, window.location.pathname);
     return formatUser(user);
   }
 
-  // Otherwise, get the current user
+
   const user = await userManager.getUser();
   return user ? formatUser(user) : null;
 }
