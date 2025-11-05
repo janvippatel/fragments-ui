@@ -18,14 +18,22 @@ async function init() {
   logoutBtn.onclick = () => signOut();
 
   // See if we're signed in
-  const user = await getUser();
+  // const user = await getUser();
+  // if (!user) {
+  //   userSection.hidden = true;
+  //   logoutBtn.style.display = 'none';
+  //   fragmentsSection.hidden = false;
+  //   fragmentList.hidden = false;
+  //   return;
+  // }
+  let user = await getUser();
   if (!user) {
-    userSection.hidden = true;
-    logoutBtn.style.display = 'none';
-    fragmentsSection.hidden = true;
-    fragmentList.hidden = true;
-    return;
-  }
+  // Dummy user object with no auth (for local backend testing)
+  user = {
+    authorizationHeaders: () => ({ 'Content-Type': 'application/json' }),
+    username: 'Guest'
+  };
+}
 
   // If logged in, update UI
   userSection.hidden = false;
