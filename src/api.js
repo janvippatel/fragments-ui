@@ -135,7 +135,7 @@ export async function createUserFragment(user, content) {
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
 
     const data = await res.json();
-    console.log('✅ Successfully created fragment', data);
+    console.log(' Successfully created fragment', data);
     return data;
   } catch (err) {
     console.error(' Unable to call POST /v1/fragments', err);
