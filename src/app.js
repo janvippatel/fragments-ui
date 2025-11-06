@@ -16,24 +16,27 @@ async function init() {
   // Wire up event handlers
   loginBtn.onclick = () => signIn();
   logoutBtn.onclick = () => signOut();
+  //console.log('Login button:', loginBtn);
 
   // See if we're signed in
-  // const user = await getUser();
-  // if (!user) {
-  //   userSection.hidden = true;
-  //   logoutBtn.style.display = 'none';
-  //   fragmentsSection.hidden = false;
-  //   fragmentList.hidden = false;
-  //   return;
-  // }
-  let user = await getUser();
+  const user = await getUser();
   if (!user) {
-  // Dummy user object with no auth (for local backend testing)
-  user = {
-    authorizationHeaders: () => ({ 'Content-Type': 'application/json' }),
-    username: 'Guest'
-  };
-}
+    //await signIn();
+    userSection.hidden = true;
+    //loginBtn.style.display = 'inline-block';
+    logoutBtn.style.display = 'none';
+    fragmentsSection.hidden = true;
+    fragmentList.hidden = true;
+    return;
+  }
+//   let user = await getUser();
+//   if (!user) {
+//   // Dummy user object with no auth (for local backend testing)
+//   user = {
+//     authorizationHeaders: () => ({ 'Content-Type': 'application/json' }),
+//     username: 'Guest'
+//   };
+// }
 
   // If logged in, update UI
   userSection.hidden = false;
