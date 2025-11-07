@@ -91,7 +91,9 @@ function renderFragments(fragments, container) {
     li.innerHTML = `
       <strong>ID:</strong> ${frag.id}<br>
       <strong>Type:</strong> ${frag.type}<br>
-      <strong>Size:</strong> ${frag.size} bytes
+      <strong>Size:</strong> ${frag.size} bytes <br>
+      <strong>Created:</strong> ${frag.created}<br>
+      <strong>Updated:</strong> ${frag.updated}
     `;
     container.appendChild(li);
   });

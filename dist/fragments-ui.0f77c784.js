@@ -795,7 +795,9 @@ function renderFragments(fragments, container) {
         li.innerHTML = `
       <strong>ID:</strong> ${frag.id}<br>
       <strong>Type:</strong> ${frag.type}<br>
-      <strong>Size:</strong> ${frag.size} bytes
+      <strong>Size:</strong> ${frag.size} bytes <br>
+      <strong>Created:</strong> ${frag.created}<br>
+      <strong>Updated:</strong> ${frag.updated}
     `;
         container.appendChild(li);
     });
@@ -4139,10 +4141,10 @@ async function createUserFragment(user, content) {
         });
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
         const data = await res.json();
-        console.log("\u2705 Successfully created fragment", data);
+        console.log(' Successfully created fragment', data);
         return data;
     } catch (err) {
-        console.error("\u274C Unable to call POST /v1/fragments", err);
+        console.error(' Unable to call POST /v1/fragments', err);
         throw err;
     }
 }
