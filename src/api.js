@@ -75,32 +75,10 @@ export async function getUserFragments(user) {
   }
 }
 
-// export async function createUserFragment(user, content) {
-//   console.log('Creating new fragment...');
-//   try {
-//     const fragmentsUrl = new URL('/v1/fragments', apiUrl);
-//     const res = await fetch(fragmentsUrl, {
-//       method: 'POST',
-//       headers: {
-//         ...user.authorizationHeaders(),
-//         'Content-Type': 'application/json',  // fix here
-//       },
-//       body:  JSON.stringify({
-//         type: 'text/plain',
-//         content: content, // if JSON: JSON.stringify(content)
-//     }),
-//   });
 
-//     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
 
-//     const data = await res.json();
-//     console.log('Successfully created fragment', data);
-//     return data;
-//   } catch (err) {
-//     console.error('Unable to call POST /v1/fragments', err);
-//     throw err;
-//   }
-// }
+
+
 
 
 export async function createUserFragment(user, content) {
@@ -109,13 +87,14 @@ export async function createUserFragment(user, content) {
   try {
     const fragmentsUrl = new URL('/v1/fragments', apiUrl);
 
-    // Detect JSON input
+    // Detect content type
     let type = 'text/plain';
-    let parsedContent = content;
+    let body = content;
 
     try {
       JSON.parse(content);
       type = 'application/json';
+      body = JSON.stringify(content); // send raw JSON string
     } catch (e) {
       // Not JSON — keep as text/plain
     }
@@ -123,22 +102,18 @@ export async function createUserFragment(user, content) {
     const res = await fetch(fragmentsUrl, {
       method: 'POST',
       headers: {
-        ...user.authorizationHeaders(),
-        'Content-Type': 'application/json',
+        ...user.authorizationHeaders(type), // send content-type with auth headers
       },
-      body: JSON.stringify({
-        type,
-        content: parsedContent,
-      }),
+      body, // send raw content
     });
 
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
 
     const data = await res.json();
-    console.log(' Successfully created fragment', data);
+    console.log('Successfully created fragment', data);
     return data;
   } catch (err) {
-    console.error(' Unable to call POST /v1/fragments', err);
+    console.error('Unable to call POST /v1/fragments', err);
     throw err;
   }
 }

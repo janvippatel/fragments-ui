@@ -843,7 +843,6 @@ function formatUser(user) {
         user
     });
     return {
-        // If you add any other profile scopes, you can include them here
         username: user.profile['cognito:username'],
         email: user.profile.email,
         idToken: user.id_token,
@@ -855,13 +854,14 @@ function formatUser(user) {
     };
 }
 async function getUser() {
-    // First, check if we're handling a signin redirect callback (e.g., is ?code=... in URL)
     if (window.location.search.includes('code=')) {
         const user = await userManager.signinCallback();
+        console.log('[DEBUG] signinCallback user:', user); // <-- log everything
         window.history.replaceState({}, document.title, window.location.pathname);
         return formatUser(user);
     }
     const user = await userManager.getUser();
+    console.log('[DEBUG] getUser fetched user:', user); // <-- log everything
     return user ? formatUser(user) : null;
 }
 
@@ -4071,30 +4071,6 @@ exports.export = function(dest, destName, get) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "getUserFragments", ()=>getUserFragments);
-// export async function createUserFragment(user, content) {
-//   console.log('Creating new fragment...');
-//   try {
-//     const fragmentsUrl = new URL('/v1/fragments', apiUrl);
-//     const res = await fetch(fragmentsUrl, {
-//       method: 'POST',
-//       headers: {
-//         ...user.authorizationHeaders(),
-//         'Content-Type': 'application/json',  // fix here
-//       },
-//       body:  JSON.stringify({
-//         type: 'text/plain',
-//         content: content, // if JSON: JSON.stringify(content)
-//     }),
-//   });
-//     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-//     const data = await res.json();
-//     console.log('Successfully created fragment', data);
-//     return data;
-//   } catch (err) {
-//     console.error('Unable to call POST /v1/fragments', err);
-//     throw err;
-//   }
-// }
 parcelHelpers.export(exports, "createUserFragment", ()=>createUserFragment);
 const apiUrl = "http://localhost:8080";
 async function getUserFragments(user) {
@@ -4119,32 +4095,29 @@ async function createUserFragment(user, content) {
     console.log('Creating new fragment...');
     try {
         const fragmentsUrl = new URL('/v1/fragments', apiUrl);
-        // Detect JSON input
+        // Detect content type
         let type = 'text/plain';
-        let parsedContent = content;
+        let body = content;
         try {
             JSON.parse(content);
             type = 'application/json';
+            body = JSON.stringify(content); // send raw JSON string
         } catch (e) {
         // Not JSON — keep as text/plain
         }
         const res = await fetch(fragmentsUrl, {
             method: 'POST',
             headers: {
-                ...user.authorizationHeaders(),
-                'Content-Type': 'application/json'
+                ...user.authorizationHeaders(type)
             },
-            body: JSON.stringify({
-                type,
-                content: parsedContent
-            })
+            body
         });
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
         const data = await res.json();
-        console.log(' Successfully created fragment', data);
+        console.log('Successfully created fragment', data);
         return data;
     } catch (err) {
-        console.error(' Unable to call POST /v1/fragments', err);
+        console.error('Unable to call POST /v1/fragments', err);
         throw err;
     }
 }
