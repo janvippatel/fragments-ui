@@ -2,8 +2,9 @@
 import { signIn, signOut, getUser } from './auth';
 import { getUserFragments, createUserFragment } from './api';
 
-async function init() {
 
+async function init() {
+  const fragmentType = document.querySelector('#fragment-type');
   const userSection = document.querySelector('#user');
   const loginBtn = document.querySelector('#login');
   const logoutBtn = document.querySelector('#logout');
@@ -29,14 +30,6 @@ async function init() {
     fragmentList.hidden = true;
     return;
   }
-//   let user = await getUser();
-//   if (!user) {
-//   // Dummy user object with no auth (for local backend testing)
-//   user = {
-//     authorizationHeaders: () => ({ 'Content-Type': 'application/json' }),
-//     username: 'Guest'
-//   };
-// }
 
   // If logged in, update UI
   userSection.hidden = false;
@@ -45,7 +38,7 @@ async function init() {
   fragmentsSection.hidden = false;
   fragmentList.hidden = false;
 
-  // Show the user's username
+
   userSection.querySelector('.username').innerText = user.username;
 
   // Handle creating a new fragment
@@ -57,7 +50,10 @@ async function init() {
     }
 
     try {
-      const newFragment = await createUserFragment(user, content);
+      //const newFragment = await createUserFragment(user, content);
+      const type = fragmentType.value;
+      const newFragment = await createUserFragment(user, content, type);
+
       console.log('Created fragment:', newFragment);
 
       // Refresh list after creating

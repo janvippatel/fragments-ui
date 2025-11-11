@@ -22,7 +22,7 @@ const userManager = new UserManager({
 });
 
 export async function signIn() {
-  // Trigger a redirect to the Cognito auth page, so user can authenticate
+  
   await userManager.signinRedirect();
 }
 

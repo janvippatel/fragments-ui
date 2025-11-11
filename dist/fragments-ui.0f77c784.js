@@ -718,6 +718,7 @@ function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
 var _auth = require("./auth");
 var _api = require("./api");
 async function init() {
+    const fragmentType = document.querySelector('#fragment-type');
     const userSection = document.querySelector('#user');
     const loginBtn = document.querySelector('#login');
     const logoutBtn = document.querySelector('#logout');
@@ -765,7 +766,9 @@ async function init() {
             return;
         }
         try {
-            const newFragment = await (0, _api.createUserFragment)(user, content);
+            //const newFragment = await createUserFragment(user, content);
+            const type = fragmentType.value;
+            const newFragment = await (0, _api.createUserFragment)(user, content, type);
             console.log('Created fragment:', newFragment);
             // Refresh list after creating
             const { fragments } = await (0, _api.getUserFragments)(user);
@@ -4068,11 +4071,42 @@ exports.export = function(dest, destName, get) {
 //     throw err;
 //   }
 // }
+// // src/api.js
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "getUserFragments", ()=>getUserFragments);
+// export async function createUserFragment(user, content) {
+//   console.log('Creating new fragment...');
+//   try {
+//     const fragmentsUrl = new URL('/v1/fragments', apiUrl);
+//     // Detect content type
+//     //let type = 'text/plain';
+//     let body = content;
+//     try {
+//       JSON.parse(content);
+//       type = 'application/json';
+//       body = JSON.stringify(content); // send raw JSON string
+//     } catch (e) {
+//       // Not JSON — keep as text/plain
+//     }
+//     const res = await fetch(fragmentsUrl, {
+//       method: 'POST',
+//       headers: {
+//         ...user.authorizationHeaders(type), // send content-type with auth headers
+//       },
+//       body, // send raw content
+//     });
+//     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+//     const data = await res.json();
+//     console.log('Successfully created fragment', data);
+//     return data;
+//   } catch (err) {
+//     console.error('Unable to call POST /v1/fragments', err);
+//     throw err;
+//   }
+// }
 parcelHelpers.export(exports, "createUserFragment", ()=>createUserFragment);
-const apiUrl = "http://localhost:8080";
+const apiUrl = "http://ec2-50-17-114-134.compute-1.amazonaws.com:8080";
 async function getUserFragments(user) {
     console.log('Requesting user fragments data...');
     try {
@@ -4091,33 +4125,39 @@ async function getUserFragments(user) {
         return [];
     }
 }
-async function createUserFragment(user, content) {
-    console.log('Creating new fragment...');
+async function createUserFragment(user, content, type = "text/plain") {
+    console.log("Creating new fragment...");
     try {
-        const fragmentsUrl = new URL('/v1/fragments', apiUrl);
-        // Detect content type
-        let type = 'text/plain';
+        const fragmentsUrl = new URL("/v1/fragments", apiUrl);
         let body = content;
-        try {
-            JSON.parse(content);
-            type = 'application/json';
-            body = JSON.stringify(content); // send raw JSON string
-        } catch (e) {
-        // Not JSON — keep as text/plain
+        // Auto-detect JSON if no type was provided
+        if (type === "application/json") try {
+            const parsed = JSON.parse(content);
+            body = JSON.stringify(parsed);
+        } catch  {
+            throw new Error("Invalid JSON format");
+        }
+        else if (type === "text/plain") try {
+            const parsed = JSON.parse(content);
+            type = "application/json";
+            body = JSON.stringify(parsed); // Correct JSON body
+        } catch  {
+        // Not JSON → stays text/plain
         }
         const res = await fetch(fragmentsUrl, {
-            method: 'POST',
+            method: "POST",
             headers: {
-                ...user.authorizationHeaders(type)
+                ...user.authorizationHeaders(type),
+                "Content-Type": type
             },
-            body
+            body: body
         });
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
         const data = await res.json();
-        console.log('Successfully created fragment', data);
+        console.log("Successfully created fragment", data);
         return data;
     } catch (err) {
-        console.error('Unable to call POST /v1/fragments', err);
+        console.error("Unable to call POST /v1/fragments", err);
         throw err;
     }
 }
