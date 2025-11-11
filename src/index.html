@@ -1,29 +1,3 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Fragments UI</title>
-    <link rel="stylesheet" href="https://unpkg.com/bamboo.css" />
-    <script type="module" src="./app.js"></script>
-  </head>
-  <body>
-    <h1>Fragments UI</h1>
-    <section>
-      <nav>
-        <button id="login">Login</button>
-        
-        <button id="logout" style="display:none;">Logout</button>
-      
-      
-      </nav>
-    </section>
-    <section hidden id="user">
-      <h2>Hello <span class="username"></span>!</h2>
-    </section>
-  </body>
-</html> -->
-
-
 
 
 <!DOCTYPE html>
@@ -32,7 +6,6 @@
     <meta charset="utf-8" />
     <title>Fragments UI</title>
     <link rel="stylesheet" href="https://unpkg.com/bamboo.css" />
-    <script type="module" src="./app.js"></script>
   </head>
   <body>
     <h1>Fragments UI</h1>
@@ -53,13 +26,26 @@
     <!-- Fragment Creation -->
     <section hidden id="fragments">
       <h2>Create a New Fragment</h2>
+      
+      <!-- Type Selection -->
+      <label for="fragment-type">Fragment Type:</label>
+      <select id="fragment-type">
+        <option value="text/plain">Text</option>
+        <option value="application/json">JSON</option>
+        <option value="text/markdown">markdown</option>
+        <option value="text/html">html</option>
+      </select>
+      <br /><br />
+
+      <!-- Fragment Content -->
       <textarea
         id="fragment-input"
-        placeholder="Write your fragment text here..."
+        placeholder="Write your fragment text or JSON here..."
         rows="5"
         cols="50"
       ></textarea>
-      <br />
+      <br /><br />
+
       <button id="create-fragment">Create Fragment</button>
     </section>
 
@@ -68,5 +54,11 @@
       <h2>Your Fragments</h2>
       <ul id="fragments-output"></ul>
     </section>
+
+    <script type="module" src="./app.js"></script>
   </body>
 </html>
+
+
+
+

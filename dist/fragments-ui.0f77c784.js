@@ -714,163 +714,11 @@ function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
 }
 
 },{}],"2R06K":[function(require,module,exports,__globalThis) {
-// // // // src/app.js
-// // // import { signIn, getUser } from './auth';
-// // // import { getUserFragments } from './api';
-// // // async function init() {
-// // //   // Get our UI elements
-// // //   const userSection = document.querySelector('#user');
-// // //   const loginBtn = document.querySelector('#login');
-// // //   // Wire up event handlers to deal with login and logout.
-// // //   loginBtn.onclick = () => {
-// // //     // Sign-in via the Amazon Cognito Hosted UI (requires redirects), see:
-// // //     signIn();
-// // //   };
-// // //   // See if we're signed in (i.e., we'll have a `user` object)
-// // //   const user = await getUser();
-// // //   if (!user) {
-// // //     return;
-// // //   }
-// // //   async function init() {
-// // //   const user = await getUser();
-// // //   // Do an authenticated request to the fragments API server and log the result
-// // //   const userFragments = await getUserFragments(user);
-// // //   // TODO: later in the course, we will show all the user's fragments in the HTML...
-// // // }
-// // //   // Update the UI to welcome the user
-// // //   userSection.hidden = false;
-// // //   // Show the user's username
-// // //   userSection.querySelector('.username').innerText = user.username;
-// // //   // Disable the Login button
-// // //   loginBtn.disabled = true;
-// // // }
-// // // // Wait for the DOM to be ready, then start the app
-// // // addEventListener('DOMContentLoaded', init);
-// // // src/app.js
-// // import { signIn, signOut, getUser } from './auth';
-// // import { getUserFragments } from './api';
-// // async function init() {
-// //   // Get our UI elements
-// //   const userSection = document.querySelector('#user');
-// //   const loginBtn = document.querySelector('#login');
-// //   const logoutBtn = document.querySelector('#logout');
-// //   const fragmentsList = document.querySelector('#fragments');
-// //   // Wire up event handlers
-// //   loginBtn.onclick = () => signIn();
-// //   logoutBtn.onclick = () => signOut();
-// //   // See if we're signed in
-// //   const user = await getUser();
-// //   if (!user) {
-// //     // Not logged in: keep login button enabled, hide user section + logout
-// //     userSection.hidden = true;
-// //     logoutBtn.style.display = 'none';
-// //     return;
-// //   }
-// //   // If logged in, update UI
-// //   userSection.hidden = false;
-// //   logoutBtn.style.display = 'inline-block';
-// //   loginBtn.style.display = 'none'; // hide login once logged in
-// //   // Show the user's username
-// //   userSection.querySelector('.username').innerText = user.username;
-// //   // Fetch user’s fragments
-// //   try {
-// //     const userFragments = await getUserFragments(user);
-// //     // Render them (for now, just dump JSON prettily into a <pre> or <div>)
-// //     if (fragmentsList) {
-// //       fragmentsList.innerText = JSON.stringify(userFragments, null, 2);
-// //     }
-// //     console.log('User Fragments:', userFragments);
-// //   } catch (err) {
-// //     console.error('Failed to fetch fragments:', err);
-// //   }
-// // }
-// // // Wait for the DOM to be ready, then start the app
-// // addEventListener('DOMContentLoaded', init);
-// // src/app.js
-// import { signIn, signOut, getUser } from './auth';
-// import { getUserFragments, createUserFragment } from './api';
-// async function init() {
-//   // Get our UI elements
-//   const userSection = document.querySelector('#user');
-//   const loginBtn = document.querySelector('#login');
-//   const logoutBtn = document.querySelector('#logout');
-//   const fragmentsSection = document.querySelector('#fragments');
-//   const fragmentInput = document.querySelector('#fragment-input');
-//   const createFragmentBtn = document.querySelector('#create-fragment');
-//   const fragmentList = document.querySelector('#fragment-list');
-//   const fragmentsOutput = document.querySelector('#fragments-output');
-//   // Wire up event handlers
-//   loginBtn.onclick = () => signIn();
-//   logoutBtn.onclick = () => signOut();
-//   // See if we're signed in
-//   const user = await getUser();
-//   if (!user) {
-//     userSection.hidden = true;
-//     logoutBtn.style.display = 'none';
-//     fragmentsSection.hidden = true;
-//     fragmentList.hidden = true;
-//     return;
-//   }
-//   // If logged in, update UI
-//   userSection.hidden = false;
-//   logoutBtn.style.display = 'inline-block';
-//   loginBtn.style.display = 'none'; // hide login
-//   fragmentsSection.hidden = false;
-//   fragmentList.hidden = false;
-//   // Show the user's username
-//   userSection.querySelector('.username').innerText = user.username;
-//   // Handle creating a new fragment
-//   createFragmentBtn.onclick = async () => {
-//     const content = fragmentInput.value.trim();
-//     if (!content) {
-//       alert('Please enter some text before creating a fragment.');
-//       return;
-//     }
-//     try {
-//       const newFragment = await createUserFragment(user, content);
-//       console.log('Created fragment:', newFragment);
-//       // Refresh list after creating
-//       const userFragments = await getUserFragments(user);
-//       renderFragments(userFragments, fragmentsOutput);
-//       fragmentInput.value = '';
-//     } catch (err) {
-//       console.error('Failed to create fragment:', err);
-//       alert('Error creating fragment, check console.');
-//     }
-//   };
-//   // Fetch and render fragments
-//   try {
-//     const userFragments = await getUserFragments(user);
-//     renderFragments(userFragments, fragmentsOutput);
-//   } catch (err) {
-//     console.error('Failed to fetch fragments:', err);
-//   }
-// }
-// function renderFragments(fragments, container) {
-//   container.innerHTML = '';
-//   if (!fragments || fragments.length === 0) {
-//     container.innerHTML = '<li>No fragments found</li>';
-//     return;
-//   }
-//   fragments.forEach((frag) => {
-//     const li = document.createElement('li');
-//      li.innerHTML = `
-//       <strong>ID:</strong> ${frag.id}<br>
-//       <strong>Type:</strong> ${frag.type}<br>
-//       <strong>Size:</strong> ${frag.size} bytes
-//     `;
-//     //li.textContent = `${frag.id} (${frag.type})`;
-//     container.appendChild(li);
-//   });
-// }
-// // Wait for DOM ready
-// addEventListener('DOMContentLoaded', init);
-//////////
 // src/app.js
 var _auth = require("./auth");
 var _api = require("./api");
 async function init() {
-    // Get our UI elements
+    const fragmentType = document.querySelector('#fragment-type');
     const userSection = document.querySelector('#user');
     const loginBtn = document.querySelector('#login');
     const logoutBtn = document.querySelector('#logout');
@@ -882,15 +730,26 @@ async function init() {
     // Wire up event handlers
     loginBtn.onclick = ()=>(0, _auth.signIn)();
     logoutBtn.onclick = ()=>(0, _auth.signOut)();
+    //console.log('Login button:', loginBtn);
     // See if we're signed in
     const user = await (0, _auth.getUser)();
     if (!user) {
+        //await signIn();
         userSection.hidden = true;
+        //loginBtn.style.display = 'inline-block';
         logoutBtn.style.display = 'none';
         fragmentsSection.hidden = true;
         fragmentList.hidden = true;
         return;
     }
+    //   let user = await getUser();
+    //   if (!user) {
+    //   // Dummy user object with no auth (for local backend testing)
+    //   user = {
+    //     authorizationHeaders: () => ({ 'Content-Type': 'application/json' }),
+    //     username: 'Guest'
+    //   };
+    // }
     // If logged in, update UI
     userSection.hidden = false;
     logoutBtn.style.display = 'inline-block';
@@ -907,7 +766,9 @@ async function init() {
             return;
         }
         try {
-            const newFragment = await (0, _api.createUserFragment)(user, content);
+            //const newFragment = await createUserFragment(user, content);
+            const type = fragmentType.value;
+            const newFragment = await (0, _api.createUserFragment)(user, content, type);
             console.log('Created fragment:', newFragment);
             // Refresh list after creating
             const { fragments } = await (0, _api.getUserFragments)(user);
@@ -937,7 +798,9 @@ function renderFragments(fragments, container) {
         li.innerHTML = `
       <strong>ID:</strong> ${frag.id}<br>
       <strong>Type:</strong> ${frag.type}<br>
-      <strong>Size:</strong> ${frag.size} bytes
+      <strong>Size:</strong> ${frag.size} bytes <br>
+      <strong>Created:</strong> ${frag.created}<br>
+      <strong>Updated:</strong> ${frag.updated}
     `;
         container.appendChild(li);
     });
@@ -954,17 +817,17 @@ parcelHelpers.export(exports, "signOut", ()=>signOut);
 parcelHelpers.export(exports, "getUser", ()=>getUser);
 var _oidcClientTs = require("oidc-client-ts");
 const cognitoAuthConfig = {
+    //authority: `https://${process.env.AWS_COGNITO_DOMAIN}`, 
     authority: `https://cognito-idp.us-east-1.amazonaws.com/${"us-east-1_21Fa3m5uq"}`,
     client_id: "a73t2oriqdnol2plbd6afk2su",
     redirect_uri: "http://localhost:1234",
     response_type: 'code',
     scope: 'phone openid email',
-    // no revoke of "access token" (https://github.com/authts/oidc-client-ts/issues/262)
     revokeTokenTypes: [
         'refresh_token'
     ],
-    // no silent renew via "prompt=none" (https://github.com/authts/oidc-client-ts/issues/366)
-    automaticSilentRenew: false
+    automaticSilentRenew: false,
+    post_logout_redirect_uri: window.location.origin
 };
 // Create a UserManager instance
 const userManager = new (0, _oidcClientTs.UserManager)({
@@ -983,7 +846,6 @@ function formatUser(user) {
         user
     });
     return {
-        // If you add any other profile scopes, you can include them here
         username: user.profile['cognito:username'],
         email: user.profile.email,
         idToken: user.id_token,
@@ -995,15 +857,14 @@ function formatUser(user) {
     };
 }
 async function getUser() {
-    // First, check if we're handling a signin redirect callback (e.g., is ?code=... in URL)
     if (window.location.search.includes('code=')) {
         const user = await userManager.signinCallback();
-        // Remove the auth code from the URL without triggering a reload
+        console.log('[DEBUG] signinCallback user:', user); // <-- log everything
         window.history.replaceState({}, document.title, window.location.pathname);
         return formatUser(user);
     }
-    // Otherwise, get the current user
     const user = await userManager.getUser();
+    console.log('[DEBUG] getUser fetched user:', user); // <-- log everything
     return user ? formatUser(user) : null;
 }
 
@@ -4166,21 +4027,14 @@ exports.export = function(dest, destName, get) {
 
 },{}],"38UJz":[function(require,module,exports,__globalThis) {
 // // src/api.js
-// // fragments microservice API to use, defaults to localhost:8080 if not set in env
+// //defaults to localhost:8080 if not set in env
 // const apiUrl = process.env.API_URL || 'http://localhost:8080';
-// /**
-//  * Given an authenticated user, request all fragments for this user from the
-//  * fragments microservice (currently only running locally). We expect a user
-//  * to have an `idToken` attached, so we can send that along with the request.
-//  */
+// //const apiUrl = process.env.API_URL || 'http://host.docker.internal:8080';
 // export async function getUserFragments(user) {
 //   console.log('Requesting user fragments data...');
 //   try {
-//     const fragmentsUrl = new URL('/v1/fragments', apiUrl);
+//     const fragmentsUrl = new URL('/v1/fragments?expand=1', apiUrl);
 //     const res = await fetch(fragmentsUrl, {
-//       // Generate headers with the proper Authorization bearer token to pass.
-//       // We are using the `authorizationHeaders()` helper method we defined
-//       // earlier, to automatically attach the user's ID token.
 //       headers: user.authorizationHeaders(),
 //     });
 //     if (!res.ok) {
@@ -4188,22 +4042,71 @@ exports.export = function(dest, destName, get) {
 //     }
 //     const data = await res.json();
 //     console.log('Successfully got user fragments data', { data });
-//     return data;
+//     return { fragments: data.fragments || [] };
 //   } catch (err) {
-//     console.error('Unable to call GET /v1/fragment', { err });
+//     console.error('Unable to call GET /v1/fragments', { err });
+//     return [];
 //   }
 // }
-// src/api.js
-// fragments microservice API to use, defaults to localhost:8080 if not set in env
+// export async function createUserFragment(user, content) {
+//   console.log('Creating new fragment...');
+//   try {
+//     const fragmentsUrl = new URL('/v1/fragments', apiUrl);
+//     const res = await fetch(fragmentsUrl, {
+//       method: 'POST',
+//       headers: {
+//         ...user.authorizationHeaders(),
+//         'Content-Type': 'dynamic',
+//       },
+//       body: content,
+//     });
+//     if (!res.ok) {
+//       throw new Error(`${res.status} ${res.statusText}`);
+//     }
+//     const data = await res.json();
+//     console.log('Successfully created fragment', { data });
+//     return data;
+//   } catch (err) {
+//     console.error('Unable to call POST /v1/fragments', { err });
+//     throw err;
+//   }
+// }
+// // src/api.js
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
-/**
- * Given an authenticated user, request all fragments for this user.
- */ parcelHelpers.export(exports, "getUserFragments", ()=>getUserFragments);
-/**
- * Given an authenticated user and some text content, create a new fragment.
- */ parcelHelpers.export(exports, "createUserFragment", ()=>createUserFragment);
-const apiUrl = "http://ec2-18-234-216-185.compute-1.amazonaws.com:8080";
+parcelHelpers.export(exports, "getUserFragments", ()=>getUserFragments);
+// export async function createUserFragment(user, content) {
+//   console.log('Creating new fragment...');
+//   try {
+//     const fragmentsUrl = new URL('/v1/fragments', apiUrl);
+//     // Detect content type
+//     //let type = 'text/plain';
+//     let body = content;
+//     try {
+//       JSON.parse(content);
+//       type = 'application/json';
+//       body = JSON.stringify(content); // send raw JSON string
+//     } catch (e) {
+//       // Not JSON — keep as text/plain
+//     }
+//     const res = await fetch(fragmentsUrl, {
+//       method: 'POST',
+//       headers: {
+//         ...user.authorizationHeaders(type), // send content-type with auth headers
+//       },
+//       body, // send raw content
+//     });
+//     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+//     const data = await res.json();
+//     console.log('Successfully created fragment', data);
+//     return data;
+//   } catch (err) {
+//     console.error('Unable to call POST /v1/fragments', err);
+//     throw err;
+//   }
+// }
+parcelHelpers.export(exports, "createUserFragment", ()=>createUserFragment);
+const apiUrl = "http://ec2-50-17-114-134.compute-1.amazonaws.com:8080";
 async function getUserFragments(user) {
     console.log('Requesting user fragments data...');
     try {
@@ -4213,39 +4116,48 @@ async function getUserFragments(user) {
         });
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
         const data = await res.json();
-        console.log('Successfully got user fragments data', {
-            data
-        });
-        return data.data?.fragments || []; // return array of fragment IDs
+        console.log('Successfully got user fragments data', data);
+        return {
+            fragments: data.fragments || []
+        };
     } catch (err) {
-        console.error('Unable to call GET /v1/fragments', {
-            err
-        });
+        console.error('Unable to call GET /v1/fragments', err);
         return [];
     }
 }
-async function createUserFragment(user, content) {
-    console.log('Creating new fragment...');
+async function createUserFragment(user, content, type = "text/plain") {
+    console.log("Creating new fragment...");
     try {
-        const fragmentsUrl = new URL('/v1/fragments', apiUrl);
+        const fragmentsUrl = new URL("/v1/fragments", apiUrl);
+        let body = content;
+        // Auto-detect JSON if no type was provided
+        if (type === "application/json") try {
+            const parsed = JSON.parse(content);
+            body = JSON.stringify(parsed);
+        } catch  {
+            throw new Error("Invalid JSON format");
+        }
+        else if (type === "text/plain") try {
+            const parsed = JSON.parse(content);
+            type = "application/json";
+            body = JSON.stringify(parsed); // Correct JSON body
+        } catch  {
+        // Not JSON → stays text/plain
+        }
         const res = await fetch(fragmentsUrl, {
-            method: 'POST',
+            method: "POST",
             headers: {
-                ...user.authorizationHeaders(),
-                'Content-Type': 'text/plain'
+                ...user.authorizationHeaders(type),
+                "Content-Type": type
             },
-            body: content
+            body: body
         });
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
         const data = await res.json();
-        console.log('Successfully created fragment', {
-            data
-        });
+        console.log("Successfully created fragment", data);
         return data;
     } catch (err) {
-        console.error('Unable to call POST /v1/fragments', {
-            err
-        });
+        console.error("Unable to call POST /v1/fragments", err);
         throw err;
     }
 }

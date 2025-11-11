@@ -2,8 +2,9 @@
 import { signIn, signOut, getUser } from './auth';
 import { getUserFragments, createUserFragment } from './api';
 
-async function init() {
 
+async function init() {
+  const fragmentType = document.querySelector('#fragment-type');
   const userSection = document.querySelector('#user');
   const loginBtn = document.querySelector('#login');
   const logoutBtn = document.querySelector('#logout');
@@ -16,11 +17,14 @@ async function init() {
   // Wire up event handlers
   loginBtn.onclick = () => signIn();
   logoutBtn.onclick = () => signOut();
+  //console.log('Login button:', loginBtn);
 
   // See if we're signed in
   const user = await getUser();
   if (!user) {
+    //await signIn();
     userSection.hidden = true;
+    //loginBtn.style.display = 'inline-block';
     logoutBtn.style.display = 'none';
     fragmentsSection.hidden = true;
     fragmentList.hidden = true;
@@ -34,7 +38,7 @@ async function init() {
   fragmentsSection.hidden = false;
   fragmentList.hidden = false;
 
-  // Show the user's username
+
   userSection.querySelector('.username').innerText = user.username;
 
   // Handle creating a new fragment
@@ -46,7 +50,10 @@ async function init() {
     }
 
     try {
-      const newFragment = await createUserFragment(user, content);
+      //const newFragment = await createUserFragment(user, content);
+      const type = fragmentType.value;
+      const newFragment = await createUserFragment(user, content, type);
+
       console.log('Created fragment:', newFragment);
 
       // Refresh list after creating
@@ -80,7 +87,9 @@ function renderFragments(fragments, container) {
     li.innerHTML = `
       <strong>ID:</strong> ${frag.id}<br>
       <strong>Type:</strong> ${frag.type}<br>
-      <strong>Size:</strong> ${frag.size} bytes
+      <strong>Size:</strong> ${frag.size} bytes <br>
+      <strong>Created:</strong> ${frag.created}<br>
+      <strong>Updated:</strong> ${frag.updated}
     `;
     container.appendChild(li);
   });
