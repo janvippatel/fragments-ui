@@ -55,6 +55,7 @@
 
 
 // src/api.js
+<<<<<<< HEAD
 
 // Defaults to localhost:8080 if not set in env
 const apiUrl = process.env.API_URL || 'http://localhost:8080';
@@ -76,6 +77,10 @@ function buildAuthHeaders(user) {
  * Get all fragments for a user
  * @param {Object} user - { idToken }
  */
+=======
+const apiUrl = process.env.API_URL || 'http://localhost:8080';
+
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
 export async function getUserFragments(user) {
   console.log('Requesting user fragments data...');
   try {
@@ -84,21 +89,29 @@ export async function getUserFragments(user) {
     const res = await fetch(fragmentsUrl, {
       headers: buildAuthHeaders(user),
     });
+<<<<<<< HEAD
 
     if (!res.ok) {
       throw new Error(`${res.status} ${res.statusText}`);
     }
 
+=======
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
     const data = await res.json();
-    console.log('Successfully got user fragments data', { data });
+    console.log('Successfully got user fragments data', data);
     return { fragments: data.fragments || [] };
+<<<<<<< HEAD
 
+=======
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
   } catch (err) {
-    console.error('Unable to call GET /v1/fragments', { err });
+    console.error('Unable to call GET /v1/fragments', err);
     return [];
   }
 }
 
+<<<<<<< HEAD
 /**
  * Create a new fragment for the user
  * @param {Object} user - { idToken }
@@ -110,14 +123,51 @@ export async function createUserFragment(user, content) {
 
   try {
     const fragmentsUrl = new URL('/v1/fragments', apiUrl);
+=======
+
+
+
+
+
+export async function createUserFragment(user, content, type = "text/plain") {
+  console.log("Creating new fragment...");
+
+  try {
+    const fragmentsUrl = new URL("/v1/fragments", apiUrl);
+    let body = content;
+
+    // Auto-detect JSON if no type was provided
+    if (type === "application/json") {
+      try {
+        const parsed = JSON.parse(content);
+        body = JSON.stringify(parsed);
+      } catch {
+        throw new Error("Invalid JSON format");
+      }
+    }
+    else if (type === "text/plain") {
+      try {
+        const parsed = JSON.parse(content);
+        type = "application/json";
+        body = JSON.stringify(parsed); // Correct JSON body
+      } catch {
+        // Not JSON → stays text/plain
+      }
+    }
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
 
     const res = await fetch(fragmentsUrl, {
-      method: 'POST',
+      method: "POST",
       headers: {
+<<<<<<< HEAD
         ...buildAuthHeaders(user),
         'Content-Type': 'text/plain',
+=======
+        ...user.authorizationHeaders(type),
+        "Content-Type": type,
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
       },
-      body: content,
+      body: body,
     });
 
     if (!res.ok) {
@@ -125,11 +175,11 @@ export async function createUserFragment(user, content) {
     }
 
     const data = await res.json();
-    console.log('Successfully created fragment', { data });
+    console.log("Successfully created fragment", data);
     return data;
 
   } catch (err) {
-    console.error('Unable to call POST /v1/fragments', { err });
+    console.error("Unable to call POST /v1/fragments", err);
     throw err;
   }
 }

@@ -3,6 +3,7 @@
 import { UserManager } from 'oidc-client-ts';
 
 const cognitoAuthConfig = {
+  //authority: `https://${process.env.AWS_COGNITO_DOMAIN}`, 
   authority: `https://cognito-idp.us-east-1.amazonaws.com/${process.env.AWS_COGNITO_POOL_ID}`,
   client_id: process.env.AWS_COGNITO_CLIENT_ID,
   redirect_uri: process.env.OAUTH_SIGN_IN_REDIRECT_URL,
@@ -12,6 +13,7 @@ const cognitoAuthConfig = {
   revokeTokenTypes: ['refresh_token'],
  
   automaticSilentRenew: false,
+  post_logout_redirect_uri: window.location.origin,
 };
 
 // Create a UserManager instance
@@ -20,7 +22,7 @@ const userManager = new UserManager({
 });
 
 export async function signIn() {
-  // Trigger a redirect to the Cognito auth page, so user can authenticate
+  
   await userManager.signinRedirect();
 }
 
@@ -51,6 +53,10 @@ export async function signOut() {
 function formatUser(user) {
   console.log('User Authenticated', { user });
   return {
+<<<<<<< HEAD
+=======
+   
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
     username: user.profile['cognito:username'],
     email: user.profile.email,
     idToken: user.id_token,
@@ -64,9 +70,10 @@ function formatUser(user) {
 
 
 export async function getUser() {
-  // First, check if we're handling a signin redirect callback (e.g., is ?code=... in URL)
+ 
   if (window.location.search.includes('code=')) {
     const user = await userManager.signinCallback();
+     console.log('[DEBUG] signinCallback user:', user); // <-- log everything
   
     window.history.replaceState({}, document.title, window.location.pathname);
     return formatUser(user);
@@ -74,5 +81,6 @@ export async function getUser() {
 
 
   const user = await userManager.getUser();
+    console.log('[DEBUG] getUser fetched user:', user); // <-- log everything
   return user ? formatUser(user) : null;
 }

@@ -1,19 +1,49 @@
+<<<<<<< HEAD
 4063
+=======
+4066
+114C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\inline-block.js134042567835575720 0
+113C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\node-gyp-build-optional-packages\index.js134042567819246348 0
+103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\regions\AF.js134042567820894143 0
+76C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\package-lock.json134072875875263014 0
+98C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\markdown-ansi\test134042567819426302 1
+188C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\transformer-js\node_modules\@parcel\source-map\parcel_sourcemap_wasm\dist-node\parcel_sourcemap_wasm_bg.wasm134042567827879722 0
+71C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules134072875874673478 1
+92C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\browserslist\LICENSE134042567818084818 0
+93C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\browserslist\error.js134042567819276309 0
+92C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lightningcss\LICENSE134042567818054824 0
+72C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\.dockerignore134067553935663580 0
+97C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\error-overlay\src134042567823599652 1
+118C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\transformer-postcss\lib\loadPlugins.js134042567820113983 0
+89C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\is-glob\README.md134042567819326317 0
+82C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\types134042567820087050 1
+69C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\Dockerfile134067561301516159 0
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
 126C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\workers\test\integration\workerfarm\ipc-pid.js134042567823127338 0
 84C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\browserslist134042567820974097 1
 98C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\watcher\src\kqueue134042567823899592 1
 94C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\config-default134042567819657059 1
 118C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\wasm-multi-value.js134042567843792122 0
+<<<<<<< HEAD
 63C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\.env134085131977983039 0
 71C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\package.json134072998758421947 0
 118C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\cookie-store-api.js134042567828795740 0
 120C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\_\_array_without_holes\package.json134042567830484902 0
+=======
+63C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\.env134072956443839736 0
+81C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\is-number134042567819146306 1
+84C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\read.js134042567829158208 0
+110C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\_\_using_ctx\package.json134042567833786922 0
+113C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\customevent.js134042567831874946 0
+69C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\nginx.conf134067561394712782 0
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
 82C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\is-extglob134042567819156305 1
 136C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\packager-js\node_modules\@parcel\source-map\package.json134042567822806306 0
 99C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\utils\src\schema.js134042567826462216 0
 110C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\node_modules\@lmdb\lmdb-win32-x64134042567823117345 1
 100C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\workers\lib\child.js134042567820113983 0
 69C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\.gitignore134023863396137118 0
+<<<<<<< HEAD
 63C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\dist134085147829439920 1
 118C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\electron-to-chromium\full-chromium-versions.js134042567819056324 0
 106C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\type-fest\ts41\delimiter-case.d.ts134042567821216288 0
@@ -26,6 +56,14 @@
 71C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules134072875874673478 1
 92C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\browserslist\LICENSE134042567818084818 0
 93C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\browserslist\error.js134042567819276309 0
+=======
+63C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\dist134072960774628906 1
+118C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\electron-to-chromium\full-chromium-versions.js134042567819056324 0
+106C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\type-fest\ts41\delimiter-case.d.ts134042567821216288 0
+71C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\package.json134072875874768390 0
+118C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\cookie-store-api.js134042567828795740 0
+120C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\_\_array_without_holes\package.json134042567830484902 0
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
 103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\chrome-trace-event\package.json134042567818612674 0
 90C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\msgpackr\stream.js134042567822776350 0
 90C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\chrome-trace-event134042567819907060 1
@@ -45,9 +83,15 @@
 124C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\declarative-shadow-dom.js134042567832064938 0
 125C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\node_modules\node-addon-api\package-support.json134042567822426353 0
 87C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\caching.js134042567828967420 0
+<<<<<<< HEAD
 69C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\src\api.js134085147763267454 0
 105C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\cjs\_export_star.cjs134042567824754667 0
 69C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\src\app.js134072998758442053 0
+=======
+69C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\src\api.js134072896632525930 0
+105C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\cjs\_export_star.cjs134042567824754667 0
+69C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\src\app.js134072879332110275 0
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
 108C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\_\_type_of\package.json134042567833696961 0
 103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\core\lib\BundleGraph.js134042567824420639 0
 105C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\u2f.js134042567843096826 0
@@ -61,7 +105,11 @@
 116C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\core\node_modules\@parcel\source-map134042567827669739 1
 121C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\package-manager\src\NodePackageManager.js134042567823057339 0
 109C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\cjs\_read_only_error.cjs134042567826552236 0
+<<<<<<< HEAD
 70C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\src\auth.js134085147860132287 0
+=======
+70C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\src\auth.js134072071871068842 0
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
 124C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\esm\_class_private_field_destructure.js134042567828735729 0
 100C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\color-convert\conversions.js134042567818966317 0
 80C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\has-flag134042567819526953 1
@@ -71,7 +119,11 @@
 103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\_\_define_property134042567831594976 1
 117C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\insert-adjacent.js134042567835865739 0
 138C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\core\node_modules\@parcel\source-map\dist\wasm-bindings.js134042567822526332 0
+<<<<<<< HEAD
 73C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\src\index.html134072998758457441 0
+=======
+73C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\src\index.html134072687462796268 0
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
 116C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\css-appearance.js134042567829027412 0
 136C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\_\_class_static_private_field_spec_set\package.json134042567831304914 0
 121C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\_\_ts_dispose_resources\package.json134042567833586969 0
@@ -113,12 +165,15 @@
 81C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\base64-js134072875874561624 1
 93C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\ansi-styles\readme.md134042567819266309 0
 119C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\sharedarraybuffer.js134042567841660019 0
+<<<<<<< HEAD
 100C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\semver\classes\comparator.js134042567820037083 0
 111C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\maxlength.js134042567837055395 0
 82C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\picocolors134042567820087050 1
 133C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\package-manager\test\fixtures\packages\a\package.json134042567824270628 0
 99C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\rust\lib\browser.js134042567819006306 0
 112C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\type-fest\source\conditional-except.d.ts134042567820774106 0
+=======
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
 127C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\transformer-css\node_modules\@parcel\source-map134042567827639734 1
 120C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\src\_apply_decorated_descriptor.mjs134042567833956916 0
 114C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\types-internal\lib\FileSystem.d.ts134042567822756325 0
@@ -210,9 +265,12 @@
 100C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\chrome-trace-event\README.md134042567819346305 0
 98C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\msgpackr\dist\node.cjs.map134042567824794614 0
 79C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\ieee754134072875874368848 1
+<<<<<<< HEAD
 81C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\is-number134042567819146306 1
 84C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\read.js134042567829158208 0
 110C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\_\_using_ctx\package.json134042567833786922 0
+=======
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
 86C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\node-addon-api134042567822946998 1
 119C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\_\_class_static_private_method_get134042567831344902 1
 109C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\gamepad.js134042567834364486 0
@@ -246,6 +304,12 @@
 105C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\type-fest\source\stringified.d.ts134042567824079625 0
 120C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\css-matches-pseudo.js134042567830404930 0
 122C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lightningcss\node_modules\detect-libc\package.json134042567820077051 0
+100C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\semver\classes\comparator.js134042567820037083 0
+111C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\maxlength.js134042567837055395 0
+82C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\picocolors134042567820087050 1
+133C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\package-manager\test\fixtures\packages\a\package.json134042567824270628 0
+99C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\rust\lib\browser.js134042567819006306 0
+112C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\type-fest\source\conditional-except.d.ts134042567820774106 0
 177C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\core\node_modules\@parcel\source-map\parcel_sourcemap_wasm\dist-web\parcel_sourcemap_wasm_bg.wasm134042567828149757 0
 81C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\picomatch134042567820934088 1
 98C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\rust\index.js.flow134042567818502671 0
@@ -751,9 +815,12 @@
 103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\semver\ranges\max-satisfying.js134042567823447355 0
 97C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\rust\lib\index.js134042567820134083 0
 103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\semver\ranges\min-satisfying.js134042567823507401 0
+<<<<<<< HEAD
 124C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\packager-css\node_modules\@parcel\source-map134042567827669739 1
 88C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\SECURITY.md134042567829412350 0
 128C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\dependencies\lmdb-data-v1\libraries\liblmdb\CHANGES134042567818562645 0
+=======
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
 100C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\semver\ranges\min-version.js134042567823569483 0
 98C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\node-addon-api\except.gypi134042567819547026 0
 117C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\text-decoration.js134042567842592579 0
@@ -789,8 +856,6 @@
 111C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\xhtmlsmil.js134042567844724059 0
 102C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\node-resolver-core\lib134042567819897080 1
 112C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\dependencies\lz4\lib\dll\liblz4.def134042567828369744 0
-118C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\cjs\_class_private_field_init.cjs134042567823417410 0
-103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\regions\MC.js134042567837075384 0
 97C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\semver\functions\clean.js134042567818986294 0
 113C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\oidc-client-ts\dist\esm\oidc-client-ts.js134042567820454094 0
 120C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\html-media-capture.js134042567835133231 0
@@ -1204,9 +1269,6 @@
 102C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\src\_inherits.mjs134042567834770864 0
 124C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\msgpackr-extract\node_modules\detect-libc\index.d.ts134042567820544102 0
 114C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\script-defer.js134042567841390020 0
-105C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\reporter-cli\src\utils.js134042567821896280 0
-145C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\transformer-js\node_modules\@parcel\source-map\dist\utils.js.flow134042567819526953 0
-121C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\src\_initializer_define_property.mjs134042567834790861 0
 108C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\.bin\download-msgpackr-prebuilds.ps1134042567845284112 0
 124C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\msgpackr-extract\node_modules\detect-libc\lib\elf.js134042567819146306 0
 131C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\msgpackr-extract\node_modules\detect-libc\lib\filesystem.js134042567819516298 0
@@ -1310,6 +1372,9 @@
 150C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\packager-css\node_modules\@parcel\source-map\parcel_sourcemap_node\src134042567827529728 1
 93C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\rollup.config.js134042567829178228 0
 115C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\_\_is_native_reflect_construct134042567832024921 1
+124C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\packager-css\node_modules\@parcel\source-map134042567827669739 1
+88C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\SECURITY.md134042567829412350 0
+128C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\dependencies\lmdb-data-v1\libraries\liblmdb\CHANGES134042567818562645 0
 80C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\src134042567828500977 1
 81C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\util134042567829178228 1
 103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\regions\AM.js134042567823477343 0
@@ -1525,7 +1590,6 @@
 127C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\dependencies\lmdb\libraries\liblmdb\sample-bdb.txt134042567829544381 0
 127C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\dependencies\lmdb\libraries\liblmdb\sample-mdb.txt134042567829574445 0
 102C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lmdb\bin\download-prebuilds.js134042567828987402 0
-92C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lightningcss\LICENSE134042567818054824 0
 89C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\lightningcss\node134042567822686381 1
 90C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\is-extglob\LICENSE134042567818876301 0
 135C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\core\node_modules\@parcel\source-map\dist\utils.js.flow134042567819547026 0
@@ -1618,10 +1682,13 @@
 99C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\utils\src\config.js134042567821166279 0
 92C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\is-glob\package.json134042567818896292 0
 117C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\src\_class_private_field_get.mjs134042567834311253 0
+<<<<<<< HEAD
 97C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\error-overlay\src134042567823599652 1
 118C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\transformer-postcss\lib\loadPlugins.js134042567820113983 0
 89C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\is-glob\README.md134042567819326317 0
 82C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\types134042567820087050 1
+=======
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
 97C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\core\lib\types.js134042567829924379 0
 103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\reporter-tracer\LICENSE134042567818147493 0
 90C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\ieee754\index.d.ts134072875874378960 0
@@ -1901,6 +1968,8 @@
 99C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\transformer-css\lib134042567818512672 1
 106C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\wasm.js134042567844008299 0
 103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\regions\MA.js134042567836951579 0
+118C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\cjs\_class_private_field_init.cjs134042567823417410 0
+103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\regions\MC.js134042567837075384 0
 103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\regions\MD.js134042567837095372 0
 103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\regions\ME.js134042567837245311 0
 106C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\core\src\public\Symbols.js134042567829624368 0
@@ -2184,7 +2253,6 @@
 120C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\css-math-functions.js134042567830424968 0
 96C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\_\_decorate134042567831484959 1
 122C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\css-media-resolution.js134042567830484902 0
-104C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\src\_instanceof.mjs134042567834840904 0
 121C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\css-media-scripting.js134042567830504924 0
 112C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\es6-number.js134042567833606948 0
 118C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\css-mediaqueries.js134042567830524920 0
@@ -2253,7 +2321,6 @@
 114C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\css3-cursors.js134042567831784886 0
 117C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\custom-elements.js134042567831854889 0
 119C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\custom-elementsv1.js134042567831864919 0
-113C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\customevent.js134042567831874946 0
 110C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\datalist.js134042567831974910 0
 109C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\datauri.js134042567832014956 0
 118C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\caniuse-lite\data\features\devicepixelratio.js134042567832164908 0
@@ -2603,9 +2670,6 @@
 119C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\watcher\src\shared\BruteForceBackend.hh134042567823287427 0
 98C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\watcher\wrapper.js134042567824490688 0
 82C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\braces\lib134042567820434088 1
-97C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\utils\src\glob.js134042567823547338 0
-107C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\esm\_overload_yield.js134042567829654379 0
-120C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\src\_initializer_warning_helper.mjs134042567834820899 0
 126C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\core\test\fixtures\targets-default-distdir-one134042567830964955 1
 112C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\types-internal\lib\FilePath.d.ts134042567822576310 0
 115C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\watcher\src\kqueue\KqueueBackend.hh134042567823929584 0
@@ -2811,6 +2875,13 @@
 130C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\runtime-service-worker\src\ServiceWorkerRuntime.js134042567819096318 0
 188C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\transformer-css\node_modules\@parcel\source-map\parcel_sourcemap_wasm\dist-web\parcel_sourcemap_wasm_bg.wasm134042567828099761 0
 108C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\src\_inherits_loose.mjs134042567834760867 0
+105C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\reporter-cli\src\utils.js134042567821896280 0
+145C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\transformer-js\node_modules\@parcel\source-map\dist\utils.js.flow134042567819526953 0
+121C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\src\_initializer_define_property.mjs134042567834790861 0
+97C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\utils\src\glob.js134042567823547338 0
+107C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\esm\_overload_yield.js134042567829654379 0
+120C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\src\_initializer_warning_helper.mjs134042567834820899 0
+104C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\src\_instanceof.mjs134042567834840904 0
 135C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@parcel\optimizer-swc\node_modules\@parcel\source-map\README.md134042567823177334 0
 117C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\src\_interop_require_default.mjs134042567834860900 0
 118C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\@swc\helpers\src\_interop_require_wildcard.mjs134042567834900963 0
@@ -4059,6 +4130,12 @@
 87C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\.bin\semver.cmd134042567845284112 0
 87C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\.bin\semver.ps1134042567845284112 0
 103C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\node_modules\.bin\update-browserslist-db.ps1134042567845294092 0
+<<<<<<< HEAD
 88C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\dist\fragments-ui.0f77c784.js134085147828786688 0
 92C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\dist\fragments-ui.0f77c784.js.map134085147829330614 0
 74C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\dist\index.html134085147820102881 0
+=======
+88C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\dist\fragments-ui.0f77c784.js134072960774447436 0
+92C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\dist\fragments-ui.0f77c784.js.map134072960774598946 0
+74C:\Users\janvi\projects\cloud-for-programmers\fragments-ui\dist\index.html134072867667258925 0
+>>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
