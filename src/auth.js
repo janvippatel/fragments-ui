@@ -1,3 +1,5 @@
+
+//////GIT CODE
 // src/auth.js
 
 import { UserManager } from 'oidc-client-ts';
@@ -32,42 +34,20 @@ export async function signOut() {
 
 
 // Create a simplified view of the user, with an extra method for creating the auth headers
-// function formatUser(user) {
-//   console.log('User Authenticated', { user });
-//   return {
-//     // If you add any other profile scopes, you can include them here
-//     username: user.profile['cognito:username'],
-//     email: user.profile.email,
-//     idToken: user.id_token,
-//     accessToken: user.access_token,
-//     authorizationHeaders: (type = 'application/json') => ({
-//       'Content-Type': type,
-//       Authorization: `Bearer ${user.id_token}`,
-//     }),
-//   };
-// }
-
-
-
-//l1
 function formatUser(user) {
   console.log('User Authenticated', { user });
   return {
-<<<<<<< HEAD
-=======
    
->>>>>>> 6f140853ff25c3f07f4038d7573f642f5fea5fad
     username: user.profile['cognito:username'],
     email: user.profile.email,
     idToken: user.id_token,
     accessToken: user.access_token,
-
-    authorizationHeaders: () => ({
+    authorizationHeaders: (type = 'application/json') => ({
+      'Content-Type': type,
       Authorization: `Bearer ${user.id_token}`,
     }),
   };
 }
-
 
 export async function getUser() {
  

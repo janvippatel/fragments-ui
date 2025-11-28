@@ -1,3 +1,6 @@
+
+
+//GIT CODE
 // src/app.js
 import { signIn, signOut, getUser } from './auth';
 import { getUserFragments, createUserFragment } from './api';
