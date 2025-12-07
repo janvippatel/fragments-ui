@@ -1,12 +1,115 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Fragments UI</title>
     <link rel="stylesheet" href="https://unpkg.com/bamboo.css" />
+
+    <style>
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+      }
+
+      h1, h2 {
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      nav button {
+        margin: 0 10px;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      /* Fragment Creation Card */
+      #fragments {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+      }
+
+      label {
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      textarea {
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        padding: 8px;
+        margin-top: 10px;
+      }
+
+      /* Drag & Drop Zone */
+      .drop-zone {
+        margin-top: 15px;
+        padding: 30px;
+        border: 2px dashed #aaa;
+        border-radius: 12px;
+        text-align: center;
+        color: #777;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .drop-zone.dragover {
+        background-color: #f3f9ff;
+        border-color: #5ba4ff;
+        color: #5ba4ff;
+      }
+
+      /* Fragment List */
+      #fragment-list {
+        margin-top: 40px;
+      }
+
+      #fragments-output {
+        list-style: none;
+        padding: 0;
+      }
+
+      .fragment-item {
+        background: #fff;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+
+      .fragment-item img {
+        max-width: 200px;
+        border-radius: 8px;
+        margin-top: 10px;
+      }
+
+      .fragment-buttons {
+        margin-top: 10px;
+      }
+
+      .fragment-buttons button {
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        margin-right: 5px;
+      }
+    </style>
   </head>
+
   <body>
     <h1>Fragments UI</h1>
 
@@ -26,39 +129,77 @@
     <!-- Fragment Creation -->
     <section hidden id="fragments">
       <h2>Create a New Fragment</h2>
-      
+
       <!-- Type Selection -->
       <label for="fragment-type">Fragment Type:</label>
       <select id="fragment-type">
         <option value="text/plain">Text</option>
         <option value="application/json">JSON</option>
-        <option value="text/markdown">markdown</option>
-        <option value="text/html">html</option>
+        <option value="text/markdown">Markdown</option>
+        <option value="text/html">HTML</option>
+        <option value="image/png">PNG Image</option>
+        <option value="image/jpeg">JPEG Image</option>
       </select>
-      <br /><br />
 
-      <!-- Fragment Content -->
+      <!-- Text/JSON input -->
       <textarea
         id="fragment-input"
-        placeholder="Write your fragment text or JSON here..."
+        placeholder="Write your fragment here..."
         rows="5"
-        cols="50"
       ></textarea>
-      <br /><br />
 
+      <!-- Hidden file input -->
+      <input type="file" id="fragment-file" accept="image/*" style="display:none;">
+
+      <!-- Drag & Drop Upload Box -->
+      <div class="drop-zone" id="drop-zone">
+        Drag & Drop an image here, or click to upload
+      </div>
+
+      <br>
       <button id="create-fragment">Create Fragment</button>
     </section>
 
     <!-- Fragment List -->
-    <section hidden id="fragment-list">
+    <section id="fragment-list">
       <h2>Your Fragments</h2>
       <ul id="fragments-output"></ul>
     </section>
 
     <script type="module" src="./app.js"></script>
+
+    <script>
+      // ----- DRAG & DROP JS -----
+      const dropZone = document.getElementById("drop-zone");
+      const fileInput = document.getElementById("fragment-file");
+
+      dropZone.addEventListener("click", () => fileInput.click());
+
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("dragover");
+      });
+
+      dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("dragover");
+      });
+
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("dragover");
+
+        if (e.dataTransfer.files.length) {
+          fileInput.files = e.dataTransfer.files;
+          dropZone.textContent = e.dataTransfer.files[0].name;
+        }
+      });
+
+      fileInput.addEventListener("change", () => {
+        if (fileInput.files.length) {
+          dropZone.textContent = fileInput.files[0].name;
+        }
+      });
+    </script>
+
   </body>
 </html>
-
-
-
-

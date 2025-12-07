@@ -64,3 +64,5 @@ export async function getUser() {
     console.log('[DEBUG] getUser fetched user:', user); // <-- log everything
   return user ? formatUser(user) : null;
 }
+
+
