@@ -2,7 +2,6 @@
     <meta charset="utf-8">
     <title>Fragments UI</title>
     <link rel="stylesheet" href="https://unpkg.com/bamboo.css">
-
     <style>body {
   max-width: 900px;
   margin: auto;
@@ -85,12 +84,6 @@ textarea {
   box-shadow: 0 2px 8px #00000014;
 }
 
-.fragment-item img {
-  border-radius: 8px;
-  max-width: 200px;
-  margin-top: 10px;
-}
-
 .fragment-buttons {
   margin-top: 10px;
 }
@@ -103,11 +96,10 @@ textarea {
 }
 </style>
   </head>
-
   <body>
     <h1>Fragments UI</h1>
 
-    <!-- Login/Logout Section -->
+    <!-- Login/Logout -->
     <section>
       <nav>
         <button id="login">Login</button>
@@ -124,7 +116,6 @@ textarea {
     <section hidden="" id="fragments">
       <h2>Create a New Fragment</h2>
 
-      <!-- Type Selection -->
       <label for="fragment-type">Fragment Type:</label>
       <select id="fragment-type">
         <option value="text/plain">Text</option>
@@ -135,17 +126,12 @@ textarea {
         <option value="image/jpeg">JPEG Image</option>
       </select>
 
-      <!-- Text/JSON input -->
       <textarea id="fragment-input" placeholder="Write your fragment here..." rows="5"></textarea>
 
-      <!-- Hidden file input -->
       <input type="file" id="fragment-file" accept="image/*" style="display: none">
-
-      <!-- Drag & Drop Upload Box -->
       <div class="drop-zone" id="drop-zone">
         Drag &amp; Drop an image here, or click to upload
       </div>
-
       <br>
       <button id="create-fragment">Create Fragment</button>
     </section>
@@ -158,17 +144,14 @@ textarea {
 
     <script type="module" src="/fragments-ui.0f77c784.js"></script>
 
-    <script>// ----- DRAG & DROP JS -----
-const dropZone = document.getElementById("drop-zone");
+    <script>const dropZone = document.getElementById("drop-zone");
 const fileInput = document.getElementById("fragment-file");
 dropZone.addEventListener("click", ()=>fileInput.click());
 dropZone.addEventListener("dragover", (e)=>{
     e.preventDefault();
     dropZone.classList.add("dragover");
 });
-dropZone.addEventListener("dragleave", ()=>{
-    dropZone.classList.remove("dragover");
-});
+dropZone.addEventListener("dragleave", ()=>dropZone.classList.remove("dragover"));
 dropZone.addEventListener("drop", (e)=>{
     e.preventDefault();
     dropZone.classList.remove("dragover");
@@ -182,7 +165,26 @@ fileInput.addEventListener("change", ()=>{
 });
 
 </script>
-
   
+  
+<div id="fragment-modal" style="z-index: 1000; background: #000c; padding: 40px; display: none; position: fixed; inset: 0">
+  <button id="close-modal" style="padding: 10px 15px; font-size: 16px; position: absolute; top: 20px; right: 20px">Close</button>
 
-</body></html>
+  <div style="color: #000; white-space: pre-wrap; background: #fff; border-radius: 8px; max-width: 900px; margin: auto; padding: 20px">
+    <h2>Fragment Viewer</h2>
+
+    <p><strong>ID:</strong> <span id="modal-frag-id"></span></p>
+    <p><strong>Type:</strong> <span id="modal-frag-type"></span></p>
+    <p><strong>Size:</strong> <span id="modal-frag-size"></span> bytes</p>
+    <p><strong>Created:</strong> <span id="modal-frag-created"></span></p>
+    <p><strong>Updated:</strong> <span id="modal-frag-updated"></span></p>
+
+    <h3>Content</h3>
+    <div id="modal-frag-content" style="background: #f7f7f7; border: 1px solid #ccc; border-radius: 6px; min-height: 100px; padding: 15px"></div>
+  </div>
+</div>
+
+
+
+
+</body><!-- FULL-SCREEN MODAL --></html>

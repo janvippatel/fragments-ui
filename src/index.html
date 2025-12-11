@@ -4,7 +4,6 @@
     <meta charset="utf-8" />
     <title>Fragments UI</title>
     <link rel="stylesheet" href="https://unpkg.com/bamboo.css" />
-
     <style>
       body {
         max-width: 900px;
@@ -33,7 +32,6 @@
         cursor: pointer;
       }
 
-      /* Fragment Creation Card */
       #fragments {
         background: #fff;
         padding: 20px;
@@ -55,7 +53,6 @@
         margin-top: 10px;
       }
 
-      /* Drag & Drop Zone */
       .drop-zone {
         margin-top: 15px;
         padding: 30px;
@@ -73,7 +70,6 @@
         color: #5ba4ff;
       }
 
-      /* Fragment List */
       #fragment-list {
         margin-top: 40px;
       }
@@ -91,12 +87,6 @@
         box-shadow: 0 2px 8px rgba(0,0,0,0.08);
       }
 
-      .fragment-item img {
-        max-width: 200px;
-        border-radius: 8px;
-        margin-top: 10px;
-      }
-
       .fragment-buttons {
         margin-top: 10px;
       }
@@ -109,11 +99,10 @@
       }
     </style>
   </head>
-
   <body>
     <h1>Fragments UI</h1>
 
-    <!-- Login/Logout Section -->
+    <!-- Login/Logout -->
     <section>
       <nav>
         <button id="login">Login</button>
@@ -130,7 +119,6 @@
     <section hidden id="fragments">
       <h2>Create a New Fragment</h2>
 
-      <!-- Type Selection -->
       <label for="fragment-type">Fragment Type:</label>
       <select id="fragment-type">
         <option value="text/plain">Text</option>
@@ -141,21 +129,12 @@
         <option value="image/jpeg">JPEG Image</option>
       </select>
 
-      <!-- Text/JSON input -->
-      <textarea
-        id="fragment-input"
-        placeholder="Write your fragment here..."
-        rows="5"
-      ></textarea>
+      <textarea id="fragment-input" placeholder="Write your fragment here..." rows="5"></textarea>
 
-      <!-- Hidden file input -->
       <input type="file" id="fragment-file" accept="image/*" style="display:none;">
-
-      <!-- Drag & Drop Upload Box -->
       <div class="drop-zone" id="drop-zone">
         Drag & Drop an image here, or click to upload
       </div>
-
       <br>
       <button id="create-fragment">Create Fragment</button>
     </section>
@@ -169,37 +148,62 @@
     <script type="module" src="./app.js"></script>
 
     <script>
-      // ----- DRAG & DROP JS -----
       const dropZone = document.getElementById("drop-zone");
       const fileInput = document.getElementById("fragment-file");
 
       dropZone.addEventListener("click", () => fileInput.click());
-
-      dropZone.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        dropZone.classList.add("dragover");
-      });
-
-      dropZone.addEventListener("dragleave", () => {
-        dropZone.classList.remove("dragover");
-      });
-
+      dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragover"); });
+      dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
       dropZone.addEventListener("drop", (e) => {
         e.preventDefault();
         dropZone.classList.remove("dragover");
-
         if (e.dataTransfer.files.length) {
           fileInput.files = e.dataTransfer.files;
           dropZone.textContent = e.dataTransfer.files[0].name;
         }
       });
-
-      fileInput.addEventListener("change", () => {
-        if (fileInput.files.length) {
-          dropZone.textContent = fileInput.files[0].name;
-        }
-      });
+      fileInput.addEventListener("change", () => { if (fileInput.files.length) dropZone.textContent = fileInput.files[0].name; });
     </script>
-
   </body>
+  <!-- FULL-SCREEN MODAL -->
+<div id="fragment-modal" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.8);
+  z-index:1000;
+  padding:40px;
+">
+  <button id="close-modal" style="
+    position:absolute; top:20px; right:20px;
+    padding:10px 15px; font-size:16px;
+  ">Close</button>
+
+  <div style="
+    max-width:900px; margin:auto;
+    background:white; color:black;
+    padding:20px; border-radius:8px;
+    white-space:pre-wrap;
+  ">
+    <h2>Fragment Viewer</h2>
+
+    <p><strong>ID:</strong> <span id="modal-frag-id"></span></p>
+    <p><strong>Type:</strong> <span id="modal-frag-type"></span></p>
+    <p><strong>Size:</strong> <span id="modal-frag-size"></span> bytes</p>
+    <p><strong>Created:</strong> <span id="modal-frag-created"></span></p>
+    <p><strong>Updated:</strong> <span id="modal-frag-updated"></span></p>
+
+    <h3>Content</h3>
+    <div id="modal-frag-content" style="
+      border:1px solid #ccc;
+      padding:15px;
+      border-radius:6px;
+      background:#f7f7f7;
+      min-height:100px;
+    "></div>
+  </div>
+</div>
+
+
+
 </html>

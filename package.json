@@ -21,7 +21,7 @@
   "homepage": "https://github.com/janvippatel/fragments-ui#readme",
   "dependencies": {
     "jwt-decode": "^4.0.0",
-    "oidc-client-ts": "^3.3.0"
+    "oidc-client-ts": "^3.4.1"
   },
   "keywords": [],
   "devDependencies": {

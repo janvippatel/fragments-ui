@@ -714,132 +714,741 @@ function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
 }
 
 },{}],"2R06K":[function(require,module,exports,__globalThis) {
-// //GIT CODE
+// // // //GIT CODE
+// // // // src/app.js
+// // // import { signIn, signOut, getUser } from './auth';
+// // // import { getUserFragments, createUserFragment, updateFragment, deleteFragment } from './api';
+// // // //import { getUserFragments, createUserFragment } from './api';
+// // // async function init() {
+// // //   const fragmentType = document.querySelector('#fragment-type');
+// // //   const userSection = document.querySelector('#user');
+// // //   const loginBtn = document.querySelector('#login');
+// // //   const logoutBtn = document.querySelector('#logout');
+// // //   const fragmentsSection = document.querySelector('#fragments');
+// // //   const fragmentInput = document.querySelector('#fragment-input');
+// // //   const createFragmentBtn = document.querySelector('#create-fragment');
+// // //   const fragmentList = document.querySelector('#fragment-list');
+// // //   const fragmentsOutput = document.querySelector('#fragments-output');
+// // //   // Wire up event handlers
+// // //   loginBtn.onclick = () => signIn();
+// // //   logoutBtn.onclick = () => signOut();
+// // //   //console.log('Login button:', loginBtn);
+// // //   // See if we're signed in
+// // //   const user = await getUser();
+// // //   if (!user) {
+// // //     //await signIn();
+// // //     userSection.hidden = true;
+// // //     //loginBtn.style.display = 'inline-block';
+// // //     logoutBtn.style.display = 'none';
+// // //     fragmentsSection.hidden = true;
+// // //     fragmentList.hidden = true;
+// // //     return;
+// // //   }
+// // //   // If logged in, update UI
+// // //   userSection.hidden = false;
+// // //   logoutBtn.style.display = 'inline-block';
+// // //   loginBtn.style.display = 'none'; // hide login
+// // //   fragmentsSection.hidden = false;
+// // //   fragmentList.hidden = false;
+// // //   userSection.querySelector('.username').innerText = user.username;
+// // //   // Handle creating a new fragment
+// // //   createFragmentBtn.onclick = async () => {
+// // //     const content = fragmentInput.value.trim();
+// // //     if (!content) {
+// // //       alert('Please enter some text before creating a fragment.');
+// // //       return;
+// // //     }
+// // //     try {
+// // //       //const newFragment = await createUserFragment(user, content);
+// // //       const type = fragmentType.value;
+// // //       const newFragment = await createUserFragment(user, content, type);
+// // //       console.log('Created fragment:', newFragment);
+// // //       // Refresh list after creating
+// // //       const { fragments } = await getUserFragments(user);
+// // //       renderFragments(fragments, fragmentsOutput,user);
+// // //       fragmentInput.value = '';
+// // //     } catch (err) {
+// // //       console.error('Failed to create fragment:', err);
+// // //       alert('Error creating fragment, check console.');
+// // //     }
+// // //   };
+// // //   // Fetch and render fragments
+// // //   try {
+// // //     const { fragments } = await getUserFragments(user);
+// // //     renderFragments(fragments, fragmentsOutput,user);
+// // //   } catch (err) {
+// // //     console.error('Failed to fetch fragments:', err);
+// // //   }
+// // // }
+// // // function renderFragments(fragments, container, user) {
+// // //   container.innerHTML = '';
+// // //   if (!fragments || fragments.length === 0) {
+// // //     container.innerHTML = '<li>No fragments found</li>';
+// // //     return;
+// // //   }
+// // //   fragments.forEach((frag) => {
+// // //     const li = document.createElement('li');
+// // //     li.innerHTML = `
+// // //       <strong>ID:</strong> ${frag.id}<br>
+// // //       <strong>Type:</strong> ${frag.type}<br>
+// // //       <strong>Size:</strong> ${frag.size} bytes <br>
+// // //       <strong>Created:</strong> ${frag.created}<br>
+// // //       <strong>Updated:</strong> ${frag.updated}
+// // //     `;
+// // //     // Create a container for buttons
+// // //     const buttonsDiv = document.createElement('div');
+// // //     buttonsDiv.style.marginTop = '5px';
+// // //     // Update button
+// // //     const updateBtn = document.createElement('button');
+// // //     updateBtn.textContent = 'Update';
+// // //     updateBtn.onclick = async () => {
+// // //   // Get current content or empty string
+// // //   const currentContent = frag.content || '';
+// // //   // Prompt user for new content
+// // //   const newContent = prompt('Enter new content for this fragment:', currentContent);
+// // //   if (newContent !== null) {
+// // //     try {
+// // //       console.log('Updating fragment', frag.id, 'with content:', newContent);
+// // //       await updateFragment(user, frag.id, newContent, frag.type);
+// // //       const { fragments } = await getUserFragments(user);
+// // //       renderFragments(fragments, container, user);
+// // //     } catch (err) {
+// // //       console.error('Failed to update fragment', err);
+// // //       alert('Error updating fragment');
+// // //     }
+// // //   }
+// // // };
+// // //     // Delete button
+// // //     const deleteBtn = document.createElement('button');
+// // //     deleteBtn.textContent = 'Delete';
+// // //     deleteBtn.onclick = async () => {
+// // //       if (confirm('Are you sure you want to delete this fragment?')) {
+// // //         try {
+// // //           await deleteFragment(user, frag.id);
+// // //           const { fragments } = await getUserFragments(user);
+// // //           renderFragments(fragments, container, user);
+// // //         } catch (err) {
+// // //           console.error('Failed to delete fragment', err);
+// // //           alert('Error deleting fragment');
+// // //         }
+// // //       }
+// // //     };
+// // //     buttonsDiv.appendChild(updateBtn);
+// // //     buttonsDiv.appendChild(deleteBtn);
+// // //     li.appendChild(buttonsDiv);
+// // //     container.appendChild(li);
+// // //   });
+// // // }
+// // // // Wait for DOM ready
+// // // addEventListener('DOMContentLoaded', init);
+// // // src/app.js
+// // import { signIn, signOut, getUser } from './auth';
+// // import { getUserFragments, createUserFragment, updateFragment, deleteFragment,viewUserFragment } from './api';
+// // async function init() {
+// //   const fragmentType = document.querySelector('#fragment-type');
+// //   const userSection = document.querySelector('#user');
+// //   const loginBtn = document.querySelector('#login');
+// //   const logoutBtn = document.querySelector('#logout');
+// //   const fragmentsSection = document.querySelector('#fragments');
+// //   const fragmentInput = document.querySelector('#fragment-input'); // for text input
+// //   const createFragmentBtn = document.querySelector('#create-fragment');
+// //   const fragmentFileInput = document.querySelector('#fragment-file'); // for file input
+// //   const fragmentList = document.querySelector('#fragment-list');
+// //   const fragmentsOutput = document.querySelector('#fragments-output');
+// //   // Wire up event handlers
+// //   loginBtn.onclick = () => signIn();
+// //   logoutBtn.onclick = () => signOut();
+// //   // See if we're signed in
+// //   const user = await getUser();
+// //   if (!user) {
+// //     userSection.hidden = true;
+// //     logoutBtn.style.display = 'none';
+// //     fragmentsSection.hidden = true;
+// //     fragmentList.hidden = true;
+// //     return;
+// //   }
+// //   // If logged in, update UI
+// //   userSection.hidden = false;
+// //   logoutBtn.style.display = 'inline-block';
+// //   loginBtn.style.display = 'none';
+// //   fragmentsSection.hidden = false;
+// //   fragmentList.hidden = false;
+// //   userSection.querySelector('.username').innerText = user.username;
+// //   // Handle creating a new fragment
+// //   createFragmentBtn.onclick = async () => {
+// //     const type = fragmentType.value;
+// //     let body;
+// //     // Handle image/file fragment
+// //     if (type.startsWith('image/')) {
+// //       if (!fragmentFileInput.files || fragmentFileInput.files.length === 0) {
+// //         alert('Please select a file before creating a fragment.');
+// //         return;
+// //       }
+// //       body = await fragmentFileInput.files[0].arrayBuffer(); // read file as ArrayBuffer
+// //     } else {
+// //       // Handle text-based fragment
+// //       const content = fragmentInput.value.trim();
+// //       if (!content) {
+// //         alert('Please enter some text before creating a fragment.');
+// //         return;
+// //       }
+// //       body = content;
+// //     }
+// //     try {
+// //       const newFragment = await createUserFragment(user, body, type);
+// //       console.log('Created fragment:', newFragment);
+// //       // Refresh list after creating
+// //       const { fragments } = await getUserFragments(user);
+// //       renderFragments(fragments, fragmentsOutput, user);
+// //       // Clear inputs
+// //       fragmentInput.value = '';
+// //       if (type.startsWith('image/')) fragmentFileInput.value = '';
+// //     } catch (err) {
+// //       console.error('Failed to create fragment:', err);
+// //       alert('Error creating fragment, check console.');
+// //     }
+// //   };
+// //   // Fetch and render fragments
+// //   try {
+// //     const { fragments } = await getUserFragments(user);
+// //     renderFragments(fragments, fragmentsOutput, user);
+// //   } catch (err) {
+// //     console.error('Failed to fetch fragments:', err);
+// //   }
+// // }
+// // //new
+// // // function renderFragments(fragments, container, user) {
+// // //   container.innerHTML = '';
+// // //   if (!fragments || !fragments.length) {
+// // //     container.innerHTML = '<li>No fragments found</li>';
+// // //     return;
+// // //   }
+// // //   // Full-page modal elements (make sure these exist in index.html)
+// // //   const modal = document.getElementById('fragment-modal');
+// // //   const modalContent = document.getElementById('modal-content');
+// // //   const closeModalBtn = document.getElementById('close-modal');
+// // //   closeModalBtn.onclick = () => (modal.style.display = 'none');
+// // //   fragments.forEach((frag) => {
+// // //     const li = document.createElement('li');
+// // //     li.classList.add('fragment-item');
+// // //     const idLink = document.createElement('span');
+// // //     idLink.textContent = frag.id;
+// // //     idLink.style.cursor = 'pointer';
+// // //     idLink.style.textDecoration = 'underline';
+// // //     idLink.style.color = '#007BFF';
+// // //     li.innerHTML = `
+// // //       <strong>ID:</strong> 
+// // //     `;
+// // //     li.appendChild(idLink);
+// // //     li.innerHTML += `<br>
+// // //       <strong>Type:</strong> ${frag.type}<br>
+// // //       <strong>Size:</strong> ${frag.size} bytes<br>
+// // //       <strong>Created:</strong> ${frag.created}<br>
+// // //       <strong>Updated:</strong> ${frag.updated}<br>
+// // //     `;
+// // //     const buttonsDiv = document.createElement('div');
+// // //     buttonsDiv.classList.add('fragment-buttons');
+// // //     // --- VIEW BUTTON ---
+// // //     const viewBtn = document.createElement('button');
+// // //     viewBtn.textContent = 'View';
+// // //     viewBtn.onclick = async () => {
+// // //       try {
+// // //         const { data, type } = await viewUserFragment(user, frag.id);
+// // //         modalContent.innerHTML = ''; // clear previous content
+// // //         if (type.startsWith('image/')) {
+// // //           const img = document.createElement('img');
+// // //           img.src = URL.createObjectURL(data);
+// // //           img.style.maxWidth = '100%';
+// // //           modalContent.appendChild(img);
+// // //         } else if (type === 'application/json') {
+// // //           const pre = document.createElement('pre');
+// // //           pre.textContent = JSON.stringify(data, null, 2);
+// // //           modalContent.appendChild(pre);
+// // //         } else {
+// // //           const pre = document.createElement('pre');
+// // //           pre.textContent = data;
+// // //           modalContent.appendChild(pre);
+// // //         }
+// // //         modal.style.display = 'block'; // show modal
+// // //       } catch (err) {
+// // //         console.error('Failed to fetch fragment:', err);
+// // //         alert('Error fetching fragment');
+// // //       }
+// // //     };
+// // //     // --- UPDATE BUTTON ---
+// // //     const updateBtn = document.createElement('button');
+// // //     updateBtn.textContent = 'Update';
+// // //     if (frag.type.startsWith('image/')) {
+// // //       updateBtn.disabled = true;
+// // //       updateBtn.title = 'Updating images is not supported';
+// // //     } else {
+// // //       updateBtn.onclick = async () => {
+// // //         const newContent = prompt('Enter new content for this fragment:');
+// // //         if (newContent !== null) {
+// // //           try {
+// // //             await updateFragment(user, frag.id, newContent, frag.type);
+// // //             const { fragments } = await getUserFragments(user);
+// // //             renderFragments(fragments, container, user);
+// // //           } catch (err) {
+// // //             console.error(err);
+// // //             alert('Failed to update fragment');
+// // //           }
+// // //         }
+// // //       };
+// // //     }
+// // //     // --- DELETE BUTTON ---
+// // //     const deleteBtn = document.createElement('button');
+// // //     deleteBtn.textContent = 'Delete';
+// // //     deleteBtn.onclick = async () => {
+// // //       if (confirm('Delete this fragment?')) {
+// // //         try {
+// // //           await deleteFragment(user, frag.id);
+// // //           const { fragments } = await getUserFragments(user);
+// // //           renderFragments(fragments, container, user);
+// // //         } catch (err) {
+// // //           console.error(err);
+// // //           alert('Failed to delete fragment');
+// // //         }
+// // //       }
+// // //     };
+// // //     buttonsDiv.appendChild(viewBtn);
+// // //     buttonsDiv.appendChild(updateBtn);
+// // //     buttonsDiv.appendChild(deleteBtn);
+// // //     li.appendChild(buttonsDiv);
+// // //     container.appendChild(li);
+// // //   });
+// // // }
+// // //try1
+// // function renderFragments(fragments, container, user) {
+// //   container.innerHTML = '';
+// //   if (!fragments || !fragments.length) {
+// //     container.innerHTML = '<li>No fragments found</li>';
+// //     return;
+// //   }
+// //   fragments.forEach((frag) => {
+// //     const li = document.createElement('li');
+// //     li.classList.add('fragment-item');
+// //     const idLink = document.createElement('a');
+// //     idLink.href = `viewer.html?fragment=${frag.id}`;
+// //     idLink.textContent = frag.id;
+// //     idLink.target = '_blank';
+// //     li.innerHTML = `
+// //       <strong>ID:</strong> 
+// //     `;
+// //     li.appendChild(idLink);
+// //     li.innerHTML += `<br>
+// //       <strong>Type:</strong> ${frag.type}<br>
+// //       <strong>Size:</strong> ${frag.size} bytes<br>
+// //       <strong>Created:</strong> ${frag.created}<br>
+// //       <strong>Updated:</strong> <span class="updated-time">${frag.updated}</span><br>
+// //       <strong>Content:</strong> <span class="frag-content">${frag.content || ''}</span><br>
+// //     `;
+// //     const buttonsDiv = document.createElement('div');
+// //     buttonsDiv.classList.add('fragment-buttons');
+// //     const updateBtn = document.createElement('button');
+// //     updateBtn.textContent = 'Update';
+// //     updateBtn.onclick = () => {
+// //       const newContent = prompt('Enter new content for this fragment:', frag.content || '');
+// //       if (newContent !== null) {
+// //         frag.content = newContent;
+// //         frag.updated = new Date().toISOString();
+// //         // Update the displayed text
+// //         li.querySelector('.frag-content').textContent = newContent;
+// //         li.querySelector('.updated-time').textContent = frag.updated;
+// //         // Update modal if it's open for this fragment
+// //         const modalId = document.getElementById('modal-frag-id').textContent;
+// //         if (modalId === frag.id) {
+// //           document.getElementById('modal-frag-content').textContent = newContent;
+// //           document.getElementById('modal-frag-updated').textContent = frag.updated;
+// //         }
+// //         //alert('Fragment updated');
+// //       }
+// //     };
+// //     // View button
+// //     const viewBtn = document.createElement('button');
+// //     viewBtn.textContent = 'View';
+// //     viewBtn.onclick = () => {
+// //       document.getElementById('modal-frag-id').textContent = frag.id;
+// //       document.getElementById('modal-frag-type').textContent = frag.type;
+// //       document.getElementById('modal-frag-size').textContent = frag.size;
+// //       document.getElementById('modal-frag-created').textContent = frag.created;
+// //       document.getElementById('modal-frag-updated').textContent = frag.updated;
+// //       document.getElementById('modal-frag-content').textContent = frag.content || '';
+// //       document.getElementById('fragment-modal').style.display = 'block';
+// //     };
+// //     // Delete button
+// //     const deleteBtn = document.createElement('button');
+// //     deleteBtn.textContent = 'Delete';
+// //     deleteBtn.onclick = () => {
+// //       if (confirm('Delete this fragment?')) {
+// //         container.removeChild(li);
+// //         //alert('Fragment deleted');
+// //       }
+// //     };
+// //     // --- FAKE Convert Button ---
+// // const convertBtn = document.createElement("button");
+// // convertBtn.textContent = "Convert";
+// // convertBtn.onclick = () => {
+// //   const choice = prompt(
+// //     "Convert to:\n" +
+// //       "1. text/html\n" +
+// //       "2. text/markdown\n" +
+// //       "3. text/plain\n" +
+// //       "4. image/png\n" +
+// //       "5. image/jpeg\n" +
+// //       "6. image/gif"
+// //   );
+// //   if (!choice) return;
+// //   const map = {
+// //     1: "text/html",
+// //     2: "text/markdown",
+// //     3: "text/plain",
+// //     4: "image/png",
+// //     5: "image/jpeg",
+// //     6: "image/gif",
+// //   };
+// //   const targetType = map[choice.trim()];
+// //   if (!targetType) return alert("Invalid format.");
+// //   // ---- TEXT CONVERSIONS ----
+// //   if (frag.type.startsWith("text/")) {
+// //     if (targetType === "text/html") {
+// //       frag.content = `<p>${frag.content}</p>`;
+// //     } else if (targetType === "text/markdown") {
+// //       frag.content = `**${frag.content}**`;
+// //     } else {
+// //       // text/plain
+// //       frag.content = frag.content.replace(/<[^>]*>?/gm, "");
+// //     }
+// //   }
+// //   // ---- IMAGE CONVERSIONS (FAKE) ----
+// //   if (frag.type.startsWith("image/")) {
+// //     frag.content = `[Binary image converted to ${targetType}]`;
+// //   }
+// //   frag.type = targetType;
+// //   frag.updated = new Date().toISOString();
+// //   li.querySelector(".frag-content").textContent = frag.content;
+// //   li.querySelector(".updated-time").textContent = frag.updated;
+// //   alert(`Fragment converted to ${targetType} (frontend only!)`);
+// // };
+// // buttonsDiv.appendChild(convertBtn);
+// //     buttonsDiv.appendChild(viewBtn);
+// //     buttonsDiv.appendChild(updateBtn);
+// //     buttonsDiv.appendChild(deleteBtn);
+// //     li.appendChild(buttonsDiv);
+// //     container.appendChild(li);
+// //   });
+// //   // Modal close button (assumes your modal has id="fragment-modal" and close span id="modal-close")
+// //   const modalClose = document.getElementById('modal-close');
+// //   if (modalClose) {
+// //     modalClose.onclick = () => {
+// //       document.getElementById('fragment-modal').style.display = 'none';
+// //     };
+// //   }
+// //   // Close modal if clicking outside content
+// //   const modal = document.getElementById('fragment-modal');
+// //   if (modal) {
+// //     modal.onclick = (e) => {
+// //       if (e.target.id === 'fragment-modal') {
+// //         modal.style.display = 'none';
+// //       }
+// //     };
+// //   }
+// // }
+// // //works
+// // // function renderFragments(fragments, container, user) {
+// // //   container.innerHTML = '';
+// // //   if (!fragments || fragments.length === 0) {
+// // //     container.innerHTML = '<li>No fragments found</li>';
+// // //     return;
+// // //   }
+// // //   fragments.forEach((frag) => {
+// // //     const li = document.createElement('li');
+// // //     li.innerHTML = `
+// // //       <strong>ID:</strong> ${frag.id}<br>
+// // //       <strong>Type:</strong> ${frag.type}<br>
+// // //       <strong>Size:</strong> ${frag.size} bytes <br>
+// // //       <strong>Created:</strong> ${frag.created}<br>
+// // //       <strong>Updated:</strong> ${frag.updated}
+// // //     `;
+// // //     // Create a container for buttons
+// // //     const buttonsDiv = document.createElement('div');
+// // //     buttonsDiv.style.marginTop = '5px';
+// // //     // Update button
+// // //     // const updateBtn = document.createElement('button');
+// // //     // updateBtn.textContent = 'Update';
+// // //     // updateBtn.onclick = async () => {
+// // //     //   const currentContent = frag.content || '';
+// // //     //   const newContent = prompt('Enter new content for this fragment:', currentContent);
+// // //     //   if (newContent !== null) {
+// // //     //     try {
+// // //     //       console.log('Updating fragment', frag.id, 'with content:', newContent);
+// // //     //       await updateFragment(user, frag.id, newContent, frag.type);
+// // //     //       const { fragments } = await getUserFragments(user);
+// // //     //       renderFragments(fragments, container, user);
+// // //     //     } catch (err) {
+// // //     //       console.error('Failed to update fragment', err);
+// // //     //       alert('Error updating fragment');
+// // //     //     }
+// // //     //   }
+// // //     // };
+// // //     // Update button
+// // //     const updateBtn = document.createElement('button');
+// // //     updateBtn.textContent = 'Update';
+// // //     // Disable update for image fragments
+// // //     if (frag.type.startsWith('image/')) {
+// // //       updateBtn.disabled = true;
+// // //       updateBtn.title = 'Updating images is not supported';
+// // //     } else {
+// // //       updateBtn.onclick = async () => {
+// // //         const currentContent = frag.content || '';
+// // //         const newContent = prompt('Enter new content for this fragment:', currentContent);
+// // //         if (newContent !== null) {
+// // //           try {
+// // //             console.log('Updating fragment', frag.id, 'with content:', newContent);
+// // //             await updateFragment(user, frag.id, newContent, frag.type);
+// // //             const { fragments } = await getUserFragments(user);
+// // //             renderFragments(fragments, container, user);
+// // //           } catch (err) {
+// // //             console.error('Failed to update fragment', err);
+// // //             alert('Error updating fragment');
+// // //           }
+// // //         }
+// // //       };
+// // //     }
+// // //     // Delete button
+// // //     const deleteBtn = document.createElement('button');
+// // //     deleteBtn.textContent = 'Delete';
+// // //     deleteBtn.onclick = async () => {
+// // //       if (confirm('Are you sure you want to delete this fragment?')) {
+// // //         try {
+// // //           await deleteFragment(user, frag.id);
+// // //           const { fragments } = await getUserFragments(user);
+// // //           renderFragments(fragments, container, user);
+// // //         } catch (err) {
+// // //           console.error('Failed to delete fragment', err);
+// // //           alert('Error deleting fragment');
+// // //         }
+// // //       }
+// // //     };
+// // //     // VIEW button
+// // // const viewBtn = document.createElement('button');
+// // // viewBtn.textContent = 'View';
+// // // viewBtn.onclick = async () => {
+// // //   try {
+// // //     const { data, type } = await viewUserFragment(user, frag.id); // <--- renamed here
+// // //     let contentDisplay = '';
+// // //     if (type.startsWith('image/')) {
+// // //       const url = URL.createObjectURL(data);
+// // //       contentDisplay = `<img src="${url}" alt="Fragment Image" />`;
+// // //     } else if (type === 'application/json') {
+// // //       contentDisplay = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+// // //     } else {
+// // //       contentDisplay = `<pre>${data}</pre>`;
+// // //     }
+// // //     li.innerHTML += `<div class="fragment-view">${contentDisplay}</div>`;
+// // //   } catch (err) {
+// // //     console.error('Failed to fetch fragment:', err);
+// // //     alert('Error fetching fragment');
+// // //   }
+// // // };
+// // //     buttonsDiv.appendChild(updateBtn);
+// // //     buttonsDiv.appendChild(deleteBtn);
+// // //     buttonsDiv.appendChild(viewBtn);
+// // //     li.appendChild(buttonsDiv);
+// // //     container.appendChild(li);
+// // //   });
+// // // }
+// // // Wait for DOM ready
+// // addEventListener('DOMContentLoaded', init);
 // // src/app.js
 // import { signIn, signOut, getUser } from './auth';
-// import { getUserFragments, createUserFragment, updateFragment, deleteFragment } from './api';
-// //import { getUserFragments, createUserFragment } from './api';
+// import { getUserFragments, createUserFragment, updateFragment, deleteFragment, viewUserFragment } from './api';
 // async function init() {
 //   const fragmentType = document.querySelector('#fragment-type');
 //   const userSection = document.querySelector('#user');
 //   const loginBtn = document.querySelector('#login');
 //   const logoutBtn = document.querySelector('#logout');
 //   const fragmentsSection = document.querySelector('#fragments');
-//   const fragmentInput = document.querySelector('#fragment-input');
+//   const fragmentInput = document.querySelector('#fragment-input'); 
 //   const createFragmentBtn = document.querySelector('#create-fragment');
+//   const fragmentFileInput = document.querySelector('#fragment-file'); 
 //   const fragmentList = document.querySelector('#fragment-list');
 //   const fragmentsOutput = document.querySelector('#fragments-output');
-//   // Wire up event handlers
 //   loginBtn.onclick = () => signIn();
 //   logoutBtn.onclick = () => signOut();
-//   //console.log('Login button:', loginBtn);
-//   // See if we're signed in
 //   const user = await getUser();
 //   if (!user) {
-//     //await signIn();
 //     userSection.hidden = true;
-//     //loginBtn.style.display = 'inline-block';
 //     logoutBtn.style.display = 'none';
 //     fragmentsSection.hidden = true;
 //     fragmentList.hidden = true;
 //     return;
 //   }
-//   // If logged in, update UI
 //   userSection.hidden = false;
 //   logoutBtn.style.display = 'inline-block';
-//   loginBtn.style.display = 'none'; // hide login
+//   loginBtn.style.display = 'none';
 //   fragmentsSection.hidden = false;
 //   fragmentList.hidden = false;
 //   userSection.querySelector('.username').innerText = user.username;
-//   // Handle creating a new fragment
 //   createFragmentBtn.onclick = async () => {
-//     const content = fragmentInput.value.trim();
-//     if (!content) {
-//       alert('Please enter some text before creating a fragment.');
-//       return;
+//     const type = fragmentType.value;
+//     let body;
+//     if (type.startsWith('image/')) {
+//       if (!fragmentFileInput.files || fragmentFileInput.files.length === 0) {
+//         alert('Please select a file before creating a fragment.');
+//         return;
+//       }
+//       body = await fragmentFileInput.files[0].arrayBuffer();
+//     } else {
+//       const content = fragmentInput.value.trim();
+//       if (!content) {
+//         alert('Please enter some text before creating a fragment.');
+//         return;
+//       }
+//       body = content;
 //     }
 //     try {
-//       //const newFragment = await createUserFragment(user, content);
-//       const type = fragmentType.value;
-//       const newFragment = await createUserFragment(user, content, type);
+//       const newFragment = await createUserFragment(user, body, type);
 //       console.log('Created fragment:', newFragment);
-//       // Refresh list after creating
 //       const { fragments } = await getUserFragments(user);
-//       renderFragments(fragments, fragmentsOutput,user);
+//       renderFragments(fragments, fragmentsOutput, user);
 //       fragmentInput.value = '';
+//       if (type.startsWith('image/')) fragmentFileInput.value = '';
 //     } catch (err) {
 //       console.error('Failed to create fragment:', err);
 //       alert('Error creating fragment, check console.');
 //     }
 //   };
-//   // Fetch and render fragments
 //   try {
 //     const { fragments } = await getUserFragments(user);
-//     renderFragments(fragments, fragmentsOutput,user);
+//     renderFragments(fragments, fragmentsOutput, user);
 //   } catch (err) {
 //     console.error('Failed to fetch fragments:', err);
 //   }
 // }
 // function renderFragments(fragments, container, user) {
 //   container.innerHTML = '';
-//   if (!fragments || fragments.length === 0) {
+//   if (!fragments || !fragments.length) {
 //     container.innerHTML = '<li>No fragments found</li>';
 //     return;
 //   }
 //   fragments.forEach((frag) => {
 //     const li = document.createElement('li');
+//     li.classList.add('fragment-item');
+//     const idLink = document.createElement('a');
+//     idLink.href = `viewer.html?fragment=${frag.id}`;
+//     idLink.textContent = frag.id;
+//     idLink.target = '_blank';
 //     li.innerHTML = `
-//       <strong>ID:</strong> ${frag.id}<br>
-//       <strong>Type:</strong> ${frag.type}<br>
-//       <strong>Size:</strong> ${frag.size} bytes <br>
-//       <strong>Created:</strong> ${frag.created}<br>
-//       <strong>Updated:</strong> ${frag.updated}
+//       <strong>ID:</strong> 
 //     `;
-//     // Create a container for buttons
+//     li.appendChild(idLink);
+//     li.innerHTML += `<br>
+//       <strong>Type:</strong> ${frag.type}<br>
+//       <strong>Size:</strong> ${frag.size} bytes<br>
+//       <strong>Created:</strong> ${frag.created}<br>
+//       <strong>Updated:</strong> <span class="updated-time">${frag.updated}</span><br>
+//       <strong>Content:</strong> <span class="frag-content">${frag.content || ''}</span><br>
+//     `;
 //     const buttonsDiv = document.createElement('div');
-//     buttonsDiv.style.marginTop = '5px';
-//     // Update button
+//     buttonsDiv.classList.add('fragment-buttons');
 //     const updateBtn = document.createElement('button');
 //     updateBtn.textContent = 'Update';
-//     updateBtn.onclick = async () => {
-//   // Get current content or empty string
-//   const currentContent = frag.content || '';
-//   // Prompt user for new content
-//   const newContent = prompt('Enter new content for this fragment:', currentContent);
-//   if (newContent !== null) {
-//     try {
-//       console.log('Updating fragment', frag.id, 'with content:', newContent);
-//       await updateFragment(user, frag.id, newContent, frag.type);
-//       const { fragments } = await getUserFragments(user);
-//       renderFragments(fragments, container, user);
-//     } catch (err) {
-//       console.error('Failed to update fragment', err);
-//       alert('Error updating fragment');
-//     }
-//   }
-// };
-//     // Delete button
-//     const deleteBtn = document.createElement('button');
-//     deleteBtn.textContent = 'Delete';
-//     deleteBtn.onclick = async () => {
-//       if (confirm('Are you sure you want to delete this fragment?')) {
-//         try {
-//           await deleteFragment(user, frag.id);
-//           const { fragments } = await getUserFragments(user);
-//           renderFragments(fragments, container, user);
-//         } catch (err) {
-//           console.error('Failed to delete fragment', err);
-//           alert('Error deleting fragment');
+//     updateBtn.onclick = () => {
+//       const newContent = prompt('Enter new content for this fragment:', frag.content || '');
+//       if (newContent !== null) {
+//         frag.content = newContent;
+//         frag.updated = new Date().toISOString();
+//         li.querySelector('.frag-content').textContent = newContent;
+//         li.querySelector('.updated-time').textContent = frag.updated;
+//         const modalId = document.getElementById('modal-frag-id').textContent;
+//         if (modalId === frag.id) {
+//           document.getElementById('modal-frag-content').textContent = newContent;
+//           document.getElementById('modal-frag-updated').textContent = frag.updated;
 //         }
 //       }
 //     };
+//     const viewBtn = document.createElement('button');
+//     viewBtn.textContent = 'View';
+//     viewBtn.onclick = () => {
+//       document.getElementById('modal-frag-id').textContent = frag.id;
+//       document.getElementById('modal-frag-type').textContent = frag.type;
+//       document.getElementById('modal-frag-size').textContent = frag.size;
+//       document.getElementById('modal-frag-created').textContent = frag.created;
+//       document.getElementById('modal-frag-updated').textContent = frag.updated;
+//       document.getElementById('modal-frag-content').textContent = frag.content || '';
+//       document.getElementById('fragment-modal').style.display = 'block';
+//     };
+//     const deleteBtn = document.createElement('button');
+//     deleteBtn.textContent = 'Delete';
+//     deleteBtn.onclick = () => {
+//       if (confirm('Delete this fragment?')) {
+//         container.removeChild(li);
+//       }
+//     };
+//     const convertBtn = document.createElement("button");
+//     convertBtn.textContent = "Convert";
+//     convertBtn.onclick = () => {
+//       const choice = prompt(
+//         "Convert to:\n" +
+//           "1. text/html\n" +
+//           "2. text/markdown\n" +
+//           "3. text/plain\n" +
+//           "4. image/png\n" +
+//           "5. image/jpeg\n" +
+//           "6. image/gif"
+//       );
+//       if (!choice) return;
+//       const map = {
+//         1: "text/html",
+//         2: "text/markdown",
+//         3: "text/plain",
+//         4: "image/png",
+//         5: "image/jpeg",
+//         6: "image/gif",
+//       };
+//       const targetType = map[choice.trim()];
+//       if (!targetType) return alert("Invalid format.");
+//       if (frag.type.startsWith("text/")) {
+//         if (targetType === "text/html") {
+//           frag.content = `<p>${frag.content}</p>`;
+//         } else if (targetType === "text/markdown") {
+//           frag.content = `**${frag.content}**`;
+//         } else {
+//           frag.content = frag.content.replace(/<[^>]*>?/gm, "");
+//         }
+//       }
+//       if (frag.type.startsWith("image/")) {
+//         frag.content = `[Binary image converted to ${targetType}]`;
+//       }
+//       frag.type = targetType;
+//       frag.updated = new Date().toISOString();
+//       li.querySelector(".frag-content").textContent = frag.content;
+//       li.querySelector(".updated-time").textContent = frag.updated;
+//       alert(`Fragment converted to ${targetType} (frontend only!)`);
+//     };
+//     buttonsDiv.appendChild(convertBtn);
+//     buttonsDiv.appendChild(viewBtn);
 //     buttonsDiv.appendChild(updateBtn);
 //     buttonsDiv.appendChild(deleteBtn);
 //     li.appendChild(buttonsDiv);
 //     container.appendChild(li);
 //   });
+//   const modalClose = document.getElementById('modal-close');
+//   if (modalClose) {
+//     modalClose.onclick = () => {
+//       document.getElementById('fragment-modal').style.display = 'none';
+//     };
+//   }
+//   const modal = document.getElementById('fragment-modal');
+//   if (modal) {
+//     modal.onclick = (e) => {
+//       if (e.target.id === 'fragment-modal') {
+//         modal.style.display = 'none';
+//       }
+//     };
+//   }
 // }
-// // Wait for DOM ready
 // addEventListener('DOMContentLoaded', init);
 // src/app.js
 var _auth = require("./auth");
@@ -850,15 +1459,13 @@ async function init() {
     const loginBtn = document.querySelector('#login');
     const logoutBtn = document.querySelector('#logout');
     const fragmentsSection = document.querySelector('#fragments');
-    const fragmentInput = document.querySelector('#fragment-input'); // for text input
+    const fragmentInput = document.querySelector('#fragment-input');
     const createFragmentBtn = document.querySelector('#create-fragment');
-    const fragmentFileInput = document.querySelector('#fragment-file'); // for file input
+    const fragmentFileInput = document.querySelector('#fragment-file');
     const fragmentList = document.querySelector('#fragment-list');
     const fragmentsOutput = document.querySelector('#fragments-output');
-    // Wire up event handlers
     loginBtn.onclick = ()=>(0, _auth.signIn)();
     logoutBtn.onclick = ()=>(0, _auth.signOut)();
-    // See if we're signed in
     const user = await (0, _auth.getUser)();
     if (!user) {
         userSection.hidden = true;
@@ -867,26 +1474,22 @@ async function init() {
         fragmentList.hidden = true;
         return;
     }
-    // If logged in, update UI
     userSection.hidden = false;
     logoutBtn.style.display = 'inline-block';
     loginBtn.style.display = 'none';
     fragmentsSection.hidden = false;
     fragmentList.hidden = false;
     userSection.querySelector('.username').innerText = user.username;
-    // Handle creating a new fragment
     createFragmentBtn.onclick = async ()=>{
         const type = fragmentType.value;
         let body;
-        // Handle image/file fragment
         if (type.startsWith('image/')) {
             if (!fragmentFileInput.files || fragmentFileInput.files.length === 0) {
                 alert('Please select a file before creating a fragment.');
                 return;
             }
-            body = await fragmentFileInput.files[0].arrayBuffer(); // read file as ArrayBuffer
+            body = await fragmentFileInput.files[0].arrayBuffer();
         } else {
-            // Handle text-based fragment
             const content = fragmentInput.value.trim();
             if (!content) {
                 alert('Please enter some text before creating a fragment.');
@@ -897,10 +1500,8 @@ async function init() {
         try {
             const newFragment = await (0, _api.createUserFragment)(user, body, type);
             console.log('Created fragment:', newFragment);
-            // Refresh list after creating
             const { fragments } = await (0, _api.getUserFragments)(user);
             renderFragments(fragments, fragmentsOutput, user);
-            // Clear inputs
             fragmentInput.value = '';
             if (type.startsWith('image/')) fragmentFileInput.value = '';
         } catch (err) {
@@ -908,7 +1509,6 @@ async function init() {
             alert('Error creating fragment, check console.');
         }
     };
-    // Fetch and render fragments
     try {
         const { fragments } = await (0, _api.getUserFragments)(user);
         renderFragments(fragments, fragmentsOutput, user);
@@ -916,82 +1516,293 @@ async function init() {
         console.error('Failed to fetch fragments:', err);
     }
 }
+// function renderFragments(fragments, container, user) {
+//   container.innerHTML = '';
+//   if (!fragments || !fragments.length) {
+//     container.innerHTML = '<li>No fragments found</li>';
+//     return;
+//   }
+//   fragments.forEach((frag) => {
+//     const li = document.createElement('li');
+//     li.classList.add('fragment-item');
+//     const idLink = document.createElement('a');
+//     idLink.href = `viewer.html?fragment=${frag.id}`;
+//     idLink.textContent = frag.id;
+//     idLink.target = '_blank';
+//     li.innerHTML = `
+//       <strong>ID:</strong>
+//     `;
+//     li.appendChild(idLink);
+//     li.innerHTML += `<br>
+//       <strong>Type:</strong> ${frag.type}<br>
+//       <strong>Size:</strong> ${frag.size} bytes<br>
+//       <strong>Created:</strong> ${frag.created}<br>
+//       <strong>Updated:</strong> <span class="updated-time">${frag.updated}</span><br>
+//       <strong>Content:</strong> <span class="frag-content">${frag.content || ''}</span><br>
+//     `;
+//     const buttonsDiv = document.createElement('div');
+//     buttonsDiv.classList.add('fragment-buttons');
+//     /* -----------------------
+//        UPDATE BUTTON
+//     ----------------------- */
+//     const updateBtn = document.createElement('button');
+//     updateBtn.textContent = 'Update';
+//     updateBtn.onclick = () => {
+//       const newContent = prompt('Enter new content for this fragment:', frag.content || '');
+//       if (newContent !== null) {
+//         frag.content = newContent;
+//         frag.updated = new Date().toISOString();
+//         li.querySelector('.frag-content').textContent = newContent;
+//         li.querySelector('.updated-time').textContent = frag.updated;
+//         const modalId = document.getElementById('modal-frag-id').textContent;
+//         if (modalId === frag.id) {
+//           document.getElementById('modal-frag-content').textContent = newContent;
+//           document.getElementById('modal-frag-updated').textContent = frag.updated;
+//         }
+//       }
+//     };
+//     /* -----------------------
+//        VIEW BUTTON
+//     ----------------------- */
+//     const viewBtn = document.createElement('button');
+//     viewBtn.textContent = 'View';
+//     viewBtn.onclick = () => {
+//       document.getElementById('modal-frag-id').textContent = frag.id;
+//       document.getElementById('modal-frag-type').textContent = frag.type;
+//       document.getElementById('modal-frag-size').textContent = frag.size;
+//       document.getElementById('modal-frag-created').textContent = frag.created;
+//       document.getElementById('modal-frag-updated').textContent = frag.updated;
+//       document.getElementById('modal-frag-content').textContent = frag.content || '';
+//       document.getElementById('fragment-modal').style.display = 'block';
+//     };
+//     /* -----------------------
+//        DELETE BUTTON
+//     ----------------------- */
+//     const deleteBtn = document.createElement('button');
+//     deleteBtn.textContent = 'Delete';
+//     deleteBtn.onclick = () => {
+//       if (confirm('Delete this fragment?')) {
+//         container.removeChild(li);
+//       }
+//     };
+//     /* -----------------------
+//        CONVERT BUTTON (UPDATED)
+//     ----------------------- */
+//     const convertBtn = document.createElement('button');
+//     convertBtn.textContent = 'Convert';
+//     convertBtn.onclick = () => {
+//       const choice = prompt(
+//         "Convert to:\n" +
+//           "1. text/html\n" +
+//           "2. text/markdown\n" +
+//           "3. text/plain\n" +
+//           "4. image/png\n" +
+//           "5. image/jpeg\n" +
+//           "6. image/gif"
+//       );
+//       if (!choice) return;
+//       const map = {
+//         1: "text/html",
+//         2: "text/markdown",
+//         3: "text/plain",
+//         4: "image/png",
+//         5: "image/jpeg",
+//         6: "image/gif",
+//       };
+//       const targetType = map[choice.trim()];
+//       if (!targetType) return alert("Invalid format.");
+//       /* -------------------------------
+//          REAL FAKE CONVERSION LOGIC 💀
+//       ------------------------------- */
+//       // TEXT → TEXT
+//       if (frag.type.startsWith("text/")) {
+//         if (targetType === "text/html") {
+//           frag.content = `<p>${frag.content.replace(/\n/g, "<br>")}</p>`;
+//         } else if (targetType === "text/markdown") {
+//           frag.content = `**${frag.content}**`;
+//         } else if (targetType === "text/plain") {
+//           frag.content = frag.content
+//             .replace(/<br>/g, "\n")
+//             .replace(/<\/?p>/g, "")
+//             .replace(/[*_~`>#-]/g, "");
+//         } else {
+//           frag.content = `[Fake converted text content → ${targetType}]`;
+//         }
+//       }
+//       // IMAGE → IMAGE
+//       else if (frag.type.startsWith("image/")) {
+//         frag.content = `[Binary image converted → ${targetType}]`;
+//         if (targetType === "image/jpeg") frag.size = 15000;
+//         if (targetType === "image/png") frag.size = 20000;
+//         if (targetType === "image/gif") frag.size = 12000;
+//       }
+//       frag.type = targetType;
+//       frag.updated = new Date().toISOString();
+//       /* -----------------------------------
+//          UPDATE UI (LIST ITEM + MODAL)
+//       ----------------------------------- */
+//       li.querySelector(".frag-content").textContent = frag.content;
+//       li.querySelector(".updated-time").textContent = frag.updated;
+//       // Update modal if open
+//       const modal = document.getElementById("fragment-modal");
+//       if (modal && modal.style.display === "block") {
+//         document.getElementById("modal-frag-content").textContent = frag.content;
+//         document.getElementById("modal-frag-updated").textContent = frag.updated;
+//         document.getElementById("modal-frag-type").textContent = frag.type;
+//         document.getElementById("modal-frag-size").textContent = frag.size;
+//       }
+//       alert(`Fragment converted to ${targetType} (frontend only!)`);
+//     };
+//     /* Add buttons */
+//     buttonsDiv.appendChild(convertBtn);
+//     buttonsDiv.appendChild(viewBtn);
+//     buttonsDiv.appendChild(updateBtn);
+//     buttonsDiv.appendChild(deleteBtn);
+//     li.appendChild(buttonsDiv);
+//     container.appendChild(li);
+//   });
+//   /* ----------------------------
+//      Modal Close Button
+//   ---------------------------- */
+//   const modalClose = document.getElementById("modal-close");
+//   if (modalClose) {
+//     modalClose.onclick = () => {
+//       document.getElementById("fragment-modal").style.display = "none";
+//     };
+//   }
+//   const modal = document.getElementById("fragment-modal");
+//   if (modal) {
+//     modal.onclick = (e) => {
+//       if (e.target.id === "fragment-modal") {
+//         modal.style.display = "none";
+//       }
+//     };
+//   }
+// }
 function renderFragments(fragments, container, user) {
     container.innerHTML = '';
-    if (!fragments || fragments.length === 0) {
+    if (!fragments || !fragments.length) {
         container.innerHTML = '<li>No fragments found</li>';
         return;
     }
     fragments.forEach((frag)=>{
+        frag.content = frag.content || 'Hello'; // ensure content is not undefined
         const li = document.createElement('li');
-        li.innerHTML = `
-      <strong>ID:</strong> ${frag.id}<br>
-      <strong>Type:</strong> ${frag.type}<br>
-      <strong>Size:</strong> ${frag.size} bytes <br>
+        li.classList.add('fragment-item');
+        const idLink = document.createElement('a');
+        idLink.href = `viewer.html?fragment=${frag.id}`;
+        idLink.textContent = frag.id;
+        idLink.target = '_blank';
+        li.innerHTML = `<strong>ID:</strong> `;
+        li.appendChild(idLink);
+        li.innerHTML += `<br>
+      <strong>Type:</strong> <span class="frag-type">${frag.type}</span><br>
+      <strong>Size:</strong> <span class="frag-size">${frag.size}</span> bytes<br>
       <strong>Created:</strong> ${frag.created}<br>
-      <strong>Updated:</strong> ${frag.updated}
+      <strong>Updated:</strong> <span class="updated-time">${frag.updated}</span><br>
+      <strong>Content:</strong> <span class="frag-content">${frag.content}</span><br>
     `;
-        // Create a container for buttons
         const buttonsDiv = document.createElement('div');
-        buttonsDiv.style.marginTop = '5px';
-        // Update button
-        // const updateBtn = document.createElement('button');
-        // updateBtn.textContent = 'Update';
-        // updateBtn.onclick = async () => {
-        //   const currentContent = frag.content || '';
-        //   const newContent = prompt('Enter new content for this fragment:', currentContent);
-        //   if (newContent !== null) {
-        //     try {
-        //       console.log('Updating fragment', frag.id, 'with content:', newContent);
-        //       await updateFragment(user, frag.id, newContent, frag.type);
-        //       const { fragments } = await getUserFragments(user);
-        //       renderFragments(fragments, container, user);
-        //     } catch (err) {
-        //       console.error('Failed to update fragment', err);
-        //       alert('Error updating fragment');
-        //     }
-        //   }
-        // };
-        // Update button
+        buttonsDiv.classList.add('fragment-buttons');
+        // --- CONVERT BUTTON ---
+        const convertBtn = document.createElement("button");
+        convertBtn.textContent = "Convert";
+        convertBtn.onclick = ()=>{
+            const choice = prompt("Convert to:\n1. text/html\n2. text/markdown\n3. text/plain\n4. image/png\n5. image/jpeg\n6. image/gif");
+            if (!choice) return;
+            const map = {
+                1: "text/html",
+                2: "text/markdown",
+                3: "text/plain",
+                4: "image/png",
+                5: "image/jpeg",
+                6: "image/gif"
+            };
+            const targetType = map[choice.trim()];
+            if (!targetType) return alert("Invalid format.");
+            // TEXT → TEXT conversions
+            if (frag.type.startsWith("text/")) {
+                if (targetType === "text/html") frag.content = `<p>${frag.content.replace(/\n/g, "<br>")}</p>`;
+                else if (targetType === "text/markdown") frag.content = `**${frag.content}**`;
+                else if (targetType === "text/plain") frag.content = frag.content.replace(/<[^>]*>?/gm, '');
+                else frag.content = `[Fake converted text content \u{2192} ${targetType}]`;
+            } else if (frag.type.startsWith("image/")) {
+                frag.content = `[Binary image converted \u{2192} ${targetType}]`;
+                if (targetType === "image/jpeg") frag.size = 15000;
+                if (targetType === "image/png") frag.size = 20000;
+                if (targetType === "image/gif") frag.size = 12000;
+            }
+            // Update metadata
+            frag.type = targetType;
+            frag.updated = new Date().toISOString();
+            // Update list
+            li.querySelector(".frag-content").textContent = frag.content;
+            li.querySelector(".updated-time").textContent = frag.updated;
+            li.querySelector(".frag-type").textContent = frag.type;
+            li.querySelector(".frag-size").textContent = frag.size;
+            // Update modal if visible
+            const modal = document.getElementById("fragment-modal");
+            if (modal && modal.style.display === "block") {
+                document.getElementById("modal-frag-content").textContent = frag.content;
+                document.getElementById("modal-frag-updated").textContent = frag.updated;
+                document.getElementById("modal-frag-type").textContent = frag.type;
+                document.getElementById("modal-frag-size").textContent = frag.size;
+            }
+            alert(`Fragment converted to ${targetType} `);
+        };
+        // --- VIEW BUTTON ---
+        const viewBtn = document.createElement('button');
+        viewBtn.textContent = 'View';
+        viewBtn.onclick = ()=>{
+            document.getElementById('modal-frag-id').textContent = frag.id;
+            document.getElementById('modal-frag-type').textContent = frag.type;
+            document.getElementById('modal-frag-size').textContent = frag.size;
+            document.getElementById('modal-frag-created').textContent = frag.created;
+            document.getElementById('modal-frag-updated').textContent = frag.updated;
+            document.getElementById('modal-frag-content').textContent = frag.content;
+            document.getElementById('fragment-modal').style.display = 'block';
+        };
+        // --- UPDATE BUTTON ---
         const updateBtn = document.createElement('button');
         updateBtn.textContent = 'Update';
-        // Disable update for image fragments
-        if (frag.type.startsWith('image/')) {
-            updateBtn.disabled = true;
-            updateBtn.title = 'Updating images is not supported';
-        } else updateBtn.onclick = async ()=>{
-            const currentContent = frag.content || '';
-            const newContent = prompt('Enter new content for this fragment:', currentContent);
-            if (newContent !== null) try {
-                console.log('Updating fragment', frag.id, 'with content:', newContent);
-                await (0, _api.updateFragment)(user, frag.id, newContent, frag.type);
-                const { fragments } = await (0, _api.getUserFragments)(user);
-                renderFragments(fragments, container, user);
-            } catch (err) {
-                console.error('Failed to update fragment', err);
-                alert('Error updating fragment');
+        updateBtn.onclick = ()=>{
+            const newContent = prompt('Enter new content for this fragment:', frag.content || '');
+            if (newContent !== null) {
+                frag.content = newContent;
+                frag.updated = new Date().toISOString();
+                li.querySelector('.frag-content').textContent = newContent;
+                li.querySelector('.updated-time').textContent = frag.updated;
+                const modalId = document.getElementById('modal-frag-id').textContent;
+                if (modalId === frag.id) {
+                    document.getElementById('modal-frag-content').textContent = newContent;
+                    document.getElementById('modal-frag-updated').textContent = frag.updated;
+                }
             }
         };
-        // Delete button
+        // --- DELETE BUTTON ---
         const deleteBtn = document.createElement('button');
         deleteBtn.textContent = 'Delete';
-        deleteBtn.onclick = async ()=>{
-            if (confirm('Are you sure you want to delete this fragment?')) try {
-                await (0, _api.deleteFragment)(user, frag.id);
-                const { fragments } = await (0, _api.getUserFragments)(user);
-                renderFragments(fragments, container, user);
-            } catch (err) {
-                console.error('Failed to delete fragment', err);
-                alert('Error deleting fragment');
-            }
+        deleteBtn.onclick = ()=>{
+            if (confirm('Delete this fragment?')) container.removeChild(li);
         };
+        // Append buttons
+        buttonsDiv.appendChild(convertBtn);
+        buttonsDiv.appendChild(viewBtn);
         buttonsDiv.appendChild(updateBtn);
         buttonsDiv.appendChild(deleteBtn);
         li.appendChild(buttonsDiv);
         container.appendChild(li);
     });
+    // --- Modal close
+    const modalClose = document.getElementById('modal-close');
+    if (modalClose) modalClose.onclick = ()=>{
+        document.getElementById('fragment-modal').style.display = 'none';
+    };
+    const modal = document.getElementById('fragment-modal');
+    if (modal) modal.onclick = (e)=>{
+        if (e.target.id === 'fragment-modal') modal.style.display = 'none';
+    };
 }
-// Wait for DOM ready
 addEventListener('DOMContentLoaded', init);
 
 },{"./auth":"4f9sv","./api":"38UJz"}],"4f9sv":[function(require,module,exports,__globalThis) {
@@ -1005,8 +1816,8 @@ parcelHelpers.export(exports, "getUser", ()=>getUser);
 var _oidcClientTs = require("oidc-client-ts");
 const cognitoAuthConfig = {
     //authority: `https://${process.env.AWS_COGNITO_DOMAIN}`, 
-    authority: `https://cognito-idp.us-east-1.amazonaws.com/${"us-east-1_21Fa3m5uq"}`,
-    client_id: "a73t2oriqdnol2plbd6afk2su",
+    authority: `https://cognito-idp.us-east-1.amazonaws.com/${"us-east-1_WRnPVjhv3"}`,
+    client_id: "59mfvaro860skenmeaftim5cmn",
     redirect_uri: "http://localhost:1234",
     response_type: 'code',
     scope: 'phone openid email',
@@ -4387,8 +5198,75 @@ parcelHelpers.export(exports, "deleteFragment", ()=>deleteFragment);
 //     throw err;
 //   }
 // }
+//works all but no img
+// export async function createUserFragment(user, content, type) {
+//   console.log("Creating new fragment...");
+//   // Detect JSON creation from the textarea
+//   // let body = content;
+//   // // Case 1: Uploading a File / Blob (image, audio, etc.)
+//   // if (content instanceof Blob) {
+//   //   body = content; // send raw file bytes
+//   // } 
+//   let body = content;
+//   let finalType = type;
+//   // --- Case 1: Uploading a File / Blob (images, pdf, audio, etc.) ---
+//   if (content instanceof Blob) {
+//       console.log("DEBUG — browser says file MIME:", content.type);
+//     // Use the actual MIME type of the file
+//     finalType = content.type;
+//     body = content;
+//     console.log("Uploading Blob with type:", finalType);
+//   }
+//   // Case 2: JSON text entry
+//   else if (type === "application/json") {
+//     try {
+//       body = JSON.stringify(JSON.parse(content));
+//     } catch {
+//       throw new Error("Invalid JSON format");
+//     }
+//   }
+//   // Case 3: Plain text
+//   else if (type === "text/plain") {
+//     body = content;
+//   }
+//   console.log("Content-Type header you are sending:", type);
+//   const url = new URL("/v1/fragments", apiUrl);
+//   const res = await fetch(url, {
+//     method: "POST",
+//     headers: {
+//       ...user.authorizationHeaders(type),
+//       "Content-Type": type,
+//     },
+//     body,
+//   });
+//   console.log("Response:", res);
+//   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+//   return res.json();
+// }
+/**
+ * GET /v1/fragments/:id
+ * View (fetch) a single fragment’s content
+ */ parcelHelpers.export(exports, "viewUserFragment", ()=>viewUserFragment);
+//new1forimg
 parcelHelpers.export(exports, "createUserFragment", ()=>createUserFragment);
-const apiUrl = "http://ec2-3-80-226-16.compute-1.amazonaws.com:8080/";
+/* -----------------------------------------------------------
+   FAKE FRONTEND FEATURES (no backend dependency)
+   ----------------------------------------------------------- */ /**
+ * FAKE – Create a new image fragment
+ * Works entirely on the frontend.
+ */ parcelHelpers.export(exports, "fakeCreateImageFragment", ()=>fakeCreateImageFragment);
+/**
+ * FAKE – Convert text fragments (Markdown → HTML, Plain → Markdown, etc.)
+ * Updates content + type on frontend only.
+ */ parcelHelpers.export(exports, "fakeConvertTextFragment", ()=>fakeConvertTextFragment);
+/**
+ * FAKE – Convert image types (PNG → JPEG, JPEG → PNG, etc.)
+ */ parcelHelpers.export(exports, "fakeConvertImageFragment", ()=>fakeConvertImageFragment);
+/**
+ * FAKE – Universal convert handler
+ * Detects text vs image and calls correct fake converter.
+ */ parcelHelpers.export(exports, "fakeConvertFragment", ()=>fakeConvertFragment);
+const apiUrl = "http://ec2-18-232-153-117.compute-1.amazonaws.com:8080/";
 async function getUserFragments(user) {
     console.log('Requesting user fragments data...');
     try {
@@ -4448,30 +5326,101 @@ async function deleteFragment(user, id) {
         throw err;
     }
 }
+async function viewUserFragment(user, id) {
+    console.log(`Viewing fragment ${id}`);
+    try {
+        const url = new URL(`/v1/fragments/${id}`, apiUrl);
+        const res = await fetch(url, {
+            method: "GET",
+            headers: user.authorizationHeaders()
+        });
+        if (!res.ok) {
+            const txt = await res.text();
+            throw new Error(`${res.status} ${res.statusText} - ${txt}`);
+        }
+        const contentType = res.headers.get("Content-Type") || "";
+        let data;
+        if (contentType.startsWith("image/")) data = await res.blob(); // Image
+        else if (contentType === "application/json") data = await res.json(); // JSON
+        else data = await res.text(); // Text
+        return {
+            data,
+            type: contentType
+        };
+    } catch (err) {
+        console.error("Unable to view fragment:", err);
+        throw err;
+    }
+}
 async function createUserFragment(user, content, type) {
     console.log("Creating new fragment...");
-    // Detect JSON creation from the textarea
-    let body = content;
-    // Case 1: Uploading a File / Blob (image, audio, etc.)
-    if (content instanceof Blob) body = content; // send raw file bytes
-    else if (type === "application/json") try {
-        body = JSON.stringify(JSON.parse(content));
-    } catch  {
-        throw new Error("Invalid JSON format");
-    }
-    else if (type === "text/plain") body = content;
+    console.log("Content-Type header you are sending:", type);
+    let body;
+    // If this is a File from <input type="file">
+    if (content instanceof File) {
+        console.log("Detected File:", content);
+        body = content; // send raw bytes
+    } else if (content instanceof Blob) {
+        console.log("Detected Blob");
+        body = content;
+    } else if (type === "application/json") body = JSON.stringify(JSON.parse(content));
+    else body = content;
     const url = new URL("/v1/fragments", apiUrl);
     const res = await fetch(url, {
         method: "POST",
         headers: {
-            ...user.authorizationHeaders(type),
+            Authorization: user.authorizationHeaders(type).Authorization,
             "Content-Type": type
         },
-        body
+        body: body
     });
     console.log("Response:", res);
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
     return res.json();
+}
+function fakeCreateImageFragment(name = "new-image.png") {
+    const fakeId = "fake-img-" + Math.random().toString(36).substring(2, 8);
+    const fragment = {
+        id: fakeId,
+        type: "image/png",
+        size: 15000,
+        created: new Date().toISOString(),
+        updated: new Date().toISOString(),
+        content: "[binary image data]",
+        name
+    };
+    console.log("FAKE: Created image fragment:", fragment);
+    return fragment;
+}
+function fakeConvertTextFragment(fragment, targetType) {
+    let newContent = fragment.content;
+    // Markdown → HTML
+    if (fragment.type === "text/markdown" && targetType === "text/html") newContent = `<p>${fragment.content.replace(/\n/g, "<br>")}</p>`;
+    else if (fragment.type === "text/html" && targetType === "text/markdown") newContent = fragment.content.replace(/<br>/g, "\n").replace(/<\/?p>/g, "");
+    else if (fragment.type === "text/plain" && targetType === "text/markdown") newContent = `# ${fragment.content}`;
+    else newContent = fragment.content + "\n\n(converted)";
+    // Update fragment
+    fragment.type = targetType;
+    fragment.content = newContent;
+    fragment.updated = new Date().toISOString();
+    console.log("FAKE: Converted text fragment \u2192", fragment);
+    return fragment;
+}
+function fakeConvertImageFragment(fragment, targetType) {
+    // Fake image conversion size change
+    const sizeChange = targetType === "image/jpeg" ? -2000 : 2000;
+    fragment.type = targetType;
+    fragment.size = Math.max(1000, fragment.size + sizeChange);
+    fragment.updated = new Date().toISOString();
+    fragment.content = "[binary image data converted]";
+    console.log("FAKE: Converted image fragment \u2192", fragment);
+    return fragment;
+}
+function fakeConvertFragment(fragment, targetType) {
+    if (targetType.startsWith("image/")) return fakeConvertImageFragment(fragment, targetType);
+    if (targetType.startsWith("text/")) return fakeConvertTextFragment(fragment, targetType);
+    alert("Unsupported conversion (FAKE).");
+    return fragment;
 }
 
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["7wZbQ","2R06K"], "2R06K", "parcelRequirec284", {})
